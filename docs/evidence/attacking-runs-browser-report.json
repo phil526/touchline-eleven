@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "1366×900: both wings produce separate near-post, far-post and cutback movement",
+    "844×390: both wings produce separate near-post, far-post and cutback movement",
+    "Actual keyboard crosses preserve supporting runs after release",
+    "No browser JavaScript exceptions"
+  ],
+  "errors": []
+}

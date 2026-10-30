@@ -137,15 +137,19 @@ function updateHud(s){
  const p=s.players[s.selected[team]];if(p){$('player-name').textContent=p.name;$('player-role').textContent=`${String(p.number).padStart(2,'0')} / ${p.role} · ${p.skill?SKILLS[p.skill.kind].name:p.skillCooldown>0?'SKILL RECOVERING':p.possessionBurst>0?'BURST +30%':p.firstTime?'FIRST-TIME READY':s.runs?.[team]?.receiver===p.id?'ONE-TWO · RETURN PASS':p.shielding?'SHIELDING':TEAMS[team].abbr}`;$('stamina-fill').style.width=`${p.stamina*100}%`;}
  document.querySelector('[data-action=jockey]').textContent=s.ball.owner===p?.id?(p.shielding?'Shielding':'Control'):'Jockey';
  const show=!practice&&!replay.active&&['kickoff','halftime','goal','restart'].includes(s.phase);$('match-banner').hidden=!show;
- const explained=s.phase==='restart'&&!!s.restart?.reason&&['foul','offside'].includes(s.restart.reasonCode);
- if(show){$('banner-top').textContent=s.phase==='goal'?'MERIDIAN GROUND ERUPTS':s.phase==='halftime'?'A MOMENT TO REGROUP':'EXHIBITION FOOTBALL';$('banner-title').textContent=s.phase==='kickoff'?'KICK-OFF':s.phase==='halftime'?'HALF-TIME':s.phase==='goal'?'GOAL!':s.restart?.reasonCode==='offside'?'OFFSIDE':({throwIn:'THROW-IN',goalKick:'GOAL KICK',corner:'CORNER',freeKick:'FREE KICK',penalty:'PENALTY'})[s.restart?.type]||'RESTART';$('banner-bottom').textContent=s.phase==='halftime'?'Teams change ends for the second half':s.phase==='kickoff'?`${TEAMS[team].name} · ${team===(s.half===1?0:1)?'attacking right':'attacking left'}`:explained?'':s.restart?.reason||s.event?.text||'';
-  // Foul and offside explanations get their own line so restart aiming help never replaces them.
-  if(explained&&s.restart.reasonCode==='foul')$('banner-title').textContent+=` — ${s.restart.team===team?'YOUR BALL':`${TEAMS[s.restart.team].abbr} BALL`}`;}
- $('banner-reason').hidden=!show||!explained;$('banner-reason').textContent=show&&explained?s.restart.reason:'';
+ const decision=show&&s.phase==='restart'&&!!s.restart?.reasonCode;
+ document.body.classList.toggle('restart-decision',!!decision);
+ $('banner-reason').hidden=!decision;$('banner-reason').textContent=decision?s.restart.reason:'';
+ $('banner-legend').hidden=!(decision&&s.restart.foul&&s.phaseTime<3.2);
+ if(show){$('banner-top').textContent=s.phase==='goal'?'MERIDIAN GROUND ERUPTS':s.phase==='halftime'?'A MOMENT TO REGROUP':'EXHIBITION FOOTBALL';$('banner-title').textContent=s.phase==='kickoff'?'KICK-OFF':s.phase==='halftime'?'HALF-TIME':s.phase==='goal'?'GOAL!':s.restart?.reasonCode==='offside'?'OFFSIDE':({throwIn:'THROW-IN',goalKick:'GOAL KICK',corner:'CORNER',freeKick:'FREE KICK',penalty:'PENALTY'})[s.restart?.type]||'RESTART';$('banner-bottom').textContent=s.phase==='halftime'?'Teams change ends for the second half':s.phase==='kickoff'?`${TEAMS[team].name} · ${team===(s.half===1?0:1)?'attacking right':'attacking left'}`:s.restart?.reason||s.event?.text||'';}
  document.body.classList.toggle('manual-restart',isManualRestart(s,team));
  document.body.classList.toggle('manual-penalty',isManualRestart(s,team)&&s.restart.type==='penalty');
  if(isManualRestart(s,team)){$('banner-top').textContent=s.phaseTime<2?'GETTING READY':s.restart.armed?'YOUR BALL · TAKE YOUR TIME':'RELEASE ACTION BUTTONS TO BEGIN';$('banner-bottom').textContent=s.restart.type==='penalty'?(device==='keyboard'?'WASD / ARROWS: AIM · HOLD & RELEASE SPACE':device==='gamepad'?'LEFT STICK: AIM · HOLD & RELEASE B':'STICK: AIM · HOLD & RELEASE SHOOT'):s.restart.type==='throwIn'?'MOVE / STICK TO AIM · HOLD & RELEASE PASS OR SHOOT TO THROW':'MOVE / STICK TO AIM · HOLD & RELEASE PASS OR SHOOT · LOFT TO CROSS';}
  else if(s.phase==='restart'&&s.restart?.type==='penalty'){$('banner-top').textContent='OPPONENT PENALTY';$('banner-bottom').textContent='Choose your save direction below, then time the dive';}
+ if(decision){
+   $('banner-top').textContent=`${s.restart.team===team?'YOUR BALL':'OPPONENT BALL'} · ${TEAMS[s.restart.team].abbr}`;
+   if(!isManualRestart(s,team)&&s.restart.type!=='penalty')$('banner-bottom').textContent='Opponent preparing the restart';
+ }
  drawRadar(s);if(!practice&&s.phase==='fulltime'&&!resultShown)showResults();
  if(DEBUG){$('debug').hidden=false;const r=renderer.stats();$('debug').textContent=`DEV · F2 overlay / AI ${query.has('autoplay')?'on':'off'}\n${Math.round(r.fps)} fps · ${r.frameMs?.toFixed(1)} ms · ${r.drawCalls} draws\n${online?'server':'local'} tick ${s.tick} · ${online?Math.round(net.latency):0} ms RTT\nBall ${s.ball.state} · owner ${s.ball.owner??'none'}\n${s.phase} · controlled ${s.selected[team]}\n${r.width} × ${r.height} · ${prefs.quality}`;}
 }

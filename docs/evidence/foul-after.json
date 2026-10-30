@@ -1,0 +1,128 @@
+[
+  {
+    "seed": 17,
+    "ticks": 8120,
+    "phase": "fulltime",
+    "fouls": [
+      1,
+      0
+    ],
+    "tackles": [
+      4,
+      2
+    ],
+    "shots": [
+      7,
+      5
+    ],
+    "score": [
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 91,
+    "ticks": 8277,
+    "phase": "fulltime",
+    "fouls": [
+      0,
+      2
+    ],
+    "tackles": [
+      0,
+      3
+    ],
+    "shots": [
+      6,
+      8
+    ],
+    "score": [
+      0,
+      1
+    ]
+  },
+  {
+    "seed": 313,
+    "ticks": 8120,
+    "phase": "fulltime",
+    "fouls": [
+      0,
+      1
+    ],
+    "tackles": [
+      2,
+      5
+    ],
+    "shots": [
+      5,
+      7
+    ],
+    "score": [
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 1729,
+    "ticks": 8362,
+    "phase": "fulltime",
+    "fouls": [
+      0,
+      1
+    ],
+    "tackles": [
+      1,
+      1
+    ],
+    "shots": [
+      11,
+      6
+    ],
+    "score": [
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 8128,
+    "ticks": 8398,
+    "phase": "fulltime",
+    "fouls": [
+      1,
+      0
+    ],
+    "tackles": [
+      2,
+      2
+    ],
+    "shots": [
+      3,
+      10
+    ],
+    "score": [
+      0,
+      1
+    ]
+  },
+  {
+    "seed": 45678,
+    "ticks": 7999,
+    "phase": "fulltime",
+    "fouls": [
+      0,
+      1
+    ],
+    "tackles": [
+      0,
+      0
+    ],
+    "shots": [
+      2,
+      12
+    ],
+    "score": [
+      0,
+      0
+    ]
+  }
+]

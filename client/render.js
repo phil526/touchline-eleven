@@ -1,7 +1,7 @@
 import {isManualRestart} from '../shared/restarts.js';
 import * as THREE from 'three';
 import {createFootballer, animateFootballer} from './animation.js';
-import {createPlayerGeometries, createPlayerTextures, bendShortsMaterial} from './player-model.js';
+import {createPlayerGeometries, createPlayerTextures, bendShortsMaterial,bendArmMaterial} from './player-model.js';
 import {createCameraController} from './camera.js';
 import {shotAim,shotTrajectory} from '../shared/shooting.js';
 import {passPreview} from '../shared/passing.js';
@@ -282,14 +282,16 @@ export function createRenderer(canvas) {
   // the full 22-player match, including on phones and in the penalty camera.
   const rigs = Array.from({length: 22}, (_, i) => createFootballer(i, i < 11 ? 0 : 1, i % 11 === 0));
   const maps = createPlayerTextures(canvasTexture);
-  const playerMat = material(0xffffff, {roughness: .84, vertexColors:true, map:maps.fabric});
-  const skinMat = material(0xffffff, {roughness:.74, vertexColors:true});
+  const playerMat = material(0xffffff, {roughness: .88, vertexColors:true, map:maps.fabric,bumpMap:maps.weave,bumpScale:.0015});
+  const skinMat = material(0xffffff, {roughness:.67, vertexColors:true});
   const faceMat = material(0xffffff, {roughness:.79, vertexColors:true, map:maps.face});
   const hairMat = material(0xffffff, {roughness:.95, vertexColors:true});
   const bootMat = material(0xffffff, {roughness:.62, vertexColors:true});
   const shortsMat = save(bendShortsMaterial(playerMat.clone()));
   const shortsDepth = save(bendShortsMaterial(new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking})));
-  const playerMaterials = [playerMat,skinMat,faceMat,hairMat,bootMat,shortsMat];
+  const armMat=save(bendArmMaterial(skinMat.clone()));
+  const armDepth=save(bendArmMaterial(new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking})));
+  const playerMaterials = [playerMat,skinMat,faceMat,hairMat,bootMat,shortsMat,armMat];
   const nearPlayers = new Array(22).fill(false);
   let playerTriangles=0,playerDrawCalls=0;
   for (const detail of ['near','far']) for (const [shape, geometry] of Object.entries(createPlayerGeometries(detail))) {
@@ -297,11 +299,15 @@ export function createRenderer(canvas) {
     const parts = rigs.flatMap((r, playerIndex) => r.parts.filter(p => p.shape === shape && (detail==='near'||!p.detail))
       .map(p => ({...p, playerIndex,tint:new THREE.Color(p.colour).toArray()})));
     if (!parts.length) continue;
-    const surface = shape==='shorts'?shortsMat:shape==='head'?faceMat:/crop|sweep|curls/.test(shape)?hairMat:shape==='boot'?bootMat:/round|upperArm|forearm|hand|thigh/.test(shape)?skinMat:playerMat;
+    const surface = shape==='shorts'?shortsMat:shape==='arm'?armMat:shape==='head'?faceMat:/crop|sweep|curls/.test(shape)?hairMat:/boot/.test(shape)?bootMat:/round|hand|thigh/.test(shape)?skinMat:playerMat;
     const mesh = new THREE.InstancedMesh(geometry, surface, parts.length); mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     if(shape==='shorts'){
       for(const side of ['Left','Right'])geometry.setAttribute(`leg${side}Quaternion`,new THREE.InstancedBufferAttribute(new Float32Array(parts.length*4),4).setUsage(THREE.DynamicDrawUsage));
       mesh.customDepthMaterial=shortsDepth;
+    }
+    if(shape==='arm'){
+      geometry.setAttribute('elbowQuaternion',new THREE.InstancedBufferAttribute(new Float32Array(parts.length*4),4).setUsage(THREE.DynamicDrawUsage));
+      mesh.customDepthMaterial=armDepth;
     }
     mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false;
     mesh.setColorAt(0,new THREE.Color(0xffffff)); mesh.instanceColor.setUsage(THREE.DynamicDrawUsage);
@@ -341,6 +347,10 @@ export function createRenderer(canvas) {
   const ring = new THREE.Mesh(save(new THREE.RingGeometry(0.58, 0.68, 32)), markerMat); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.045; selection.add(ring);
   const triangleGeometry = save(new THREE.ConeGeometry(0.19, 0.3, 3)); triangleGeometry.rotateZ(Math.PI);
   const triangle = new THREE.Mesh(triangleGeometry, markerMat); triangle.position.y = 2.25; selection.add(triangle);
+  const foulMarkers=[{colour:0xff8190,sides:3},{colour:0x8de9ff,sides:32},{colour:0xffd48b,sides:4}].map(({colour,sides})=>{
+    const mesh=new THREE.Mesh(save(new THREE.RingGeometry(.73,.93,sides)),basic(colour,{transparent:true,opacity:.95,depthWrite:false}));
+    mesh.rotation.x=-Math.PI/2;mesh.visible=false;scene.add(mesh);return mesh;
+  });
   const receiver = new THREE.Mesh(save(new THREE.RingGeometry(0.65, 0.9, 4)), basic(0xf4bd61, {transparent: true, opacity: 0.95})); receiver.rotation.x = -Math.PI / 2; receiver.visible = false; scene.add(receiver);
   const passEndpoint = new THREE.Mesh(save(new THREE.RingGeometry(0.35,0.45,24)),basic(0x9be6ca,{transparent:true,opacity:0.95}));passEndpoint.rotation.x=-Math.PI/2;passEndpoint.visible=false;scene.add(passEndpoint);
   const passGuideGeometry = save(new THREE.BufferGeometry());
@@ -366,16 +376,6 @@ export function createRenderer(canvas) {
   flightLine.frustumCulled=false;shotGuide.add(flightLine);
   const shotColourLow = new THREE.Color(0x89eddf), shotColourHigh = new THREE.Color(0xffaa48);
   const nextMarker = new THREE.Mesh(save(new THREE.RingGeometry(0.42, 0.49, 4)), basic(0xe3ead8, {transparent: true, opacity: 0.55})); nextMarker.rotation.x = -Math.PI / 2; nextMarker.visible = false; scene.add(nextMarker);
-  // Brief foul call-out: offender (red), fouled player (gold) and the contact spot.
-  const foulMarkers = new THREE.Group(); foulMarkers.visible = false; scene.add(foulMarkers);
-  const foulRed = basic(0xe8564a, {transparent: true, opacity: 0.95, depthWrite: false}), foulGold = basic(0xffd27a, {transparent: true, opacity: 0.95, depthWrite: false});
-  const foulRingGeometry = save(new THREE.RingGeometry(0.72, 0.86, 32));
-  const offenderRing = new THREE.Mesh(foulRingGeometry, foulRed); offenderRing.rotation.x = -Math.PI / 2; foulMarkers.add(offenderRing);
-  const victimRing = new THREE.Mesh(foulRingGeometry, foulGold); victimRing.rotation.x = -Math.PI / 2; foulMarkers.add(victimRing);
-  const foulSpot = new THREE.Group(); foulMarkers.add(foulSpot);
-  for (const angle of [Math.PI / 4, -Math.PI / 4]) {const bar = cube(0, 0.05, 0, 0.9, 0.02, 0.12, foulRed, foulSpot); bar.rotation.y = angle;}
-  const foulPulse = new THREE.Mesh(save(new THREE.RingGeometry(0.5, 0.58, 32)), basic(0xe8564a, {transparent: true, opacity: 0.95, depthWrite: false})); foulPulse.rotation.x = -Math.PI / 2; foulPulse.position.y = 0.05; foulSpot.add(foulPulse);
-  const FOUL_HIGHLIGHT_SECONDS = 3.5;
   const debugPositions = new Float32Array(22 * 6);
   const debugGeometry = save(new THREE.BufferGeometry()); debugGeometry.setAttribute('position', new THREE.BufferAttribute(debugPositions, 3));
   const debugLines = new THREE.LineSegments(debugGeometry, save(new THREE.LineBasicMaterial({color: 0x67f5d7, transparent: true, opacity: 0.7}))); debugLines.frustumCulled = false; scene.add(debugLines);
@@ -438,20 +438,27 @@ export function createRenderer(canvas) {
           const q=rigs[part.playerIndex].legs[i].upper.quaternion;
           mesh.geometry.attributes[`leg${side}Quaternion`].setXYZW(count,q.x,q.y,q.z,q.w);
         }
+        if(shape==='arm'){
+          const q=rigs[part.playerIndex].arms[part.armIndex].lower.quaternion;
+          mesh.geometry.attributes.elbowQuaternion.setXYZW(count,q.x,q.y,q.z,q.w);
+        }
         count++;
       }
       mesh.count=count;mesh.visible=count>0;mesh.instanceMatrix.needsUpdate=true;mesh.instanceColor.needsUpdate=true;
       if(shape==='shorts')for(const side of ['Left','Right'])mesh.geometry.attributes[`leg${side}Quaternion`].needsUpdate=true;
+      if(shape==='arm')mesh.geometry.attributes.elbowQuaternion.needsUpdate=true;
       if(count){playerDrawCalls++;playerTriangles+=mesh.geometry.index.count/3*count;}
     }
     numbers.instanceMatrix.needsUpdate = true; numberGeometry.attributes.atlasOffset.needsUpdate = true; blobs.instanceMatrix.needsUpdate = true;
     debugLines.visible = debugCircles.visible = !!options.debug && !options.menu;
     if (options.debug) {debugGeometry.attributes.position.needsUpdate = true; debugCircles.instanceMatrix.needsUpdate = true;}
     const b = state?.ball || {x: 0, y: 0.225, z: 0, vx: 0, vz: 0};
-    ball.position.set(b.x, Math.max(0.225, b.y || 0), b.z);
+    const ballRadius=['penalty','third-person'].includes(cameraInfo.mode)?.11:.225;
+    ball.scale.setScalar(ballRadius/.225);
+    ball.position.set(b.x, Math.max(ballRadius, b.y || 0), b.z);
     if(b.state==='held'&&b.owner!==null&&rigs[b.owner]?.goalkeeper)ball.position.copy(rigs[b.owner].heldBallAnchor);
-    ball.rotation.x += (b.vz || 0) * dt / 0.225; ball.rotation.z -= (b.vx || 0) * dt / 0.225;
-    ballShadow.position.set(ball.position.x, 0.034, ball.position.z); const shadowScale = 0.75 + Math.max(0, ball.position.y) * 0.15; ballShadow.scale.set(shadowScale, shadowScale, 1);
+    ball.rotation.x += (b.vz || 0) * dt / ballRadius; ball.rotation.z -= (b.vx || 0) * dt / ballRadius;
+    ballShadow.position.set(ball.position.x, 0.034, ball.position.z); const shadowScale = ballRadius*3.3 + Math.max(0, ball.position.y) * 0.15; ballShadow.scale.set(shadowScale, shadowScale, 1);
     const team = options.team === 1 ? 1 : 0, selected = players.find(p => p.id === state?.selected?.[team]);
     shotAimInfo = shotPreview(state, options); shotGuide.visible = !!shotAimInfo;
     if (shotAimInfo) {
@@ -468,6 +475,11 @@ export function createRenderer(canvas) {
       shotFootprint.position.set(target.x, 0.07, target.z);
       shotMaterial.color.copy(shotColourLow).lerp(shotColourHigh, power); targetMaterial.color.copy(shotMaterial.color);flightLine.material.color.copy(shotMaterial.color);
     }
+    const incident=state?.phase==='restart'&&state.phaseTime<3.2&&!options.menu&&!options.replay?state.restart?.foul:null;
+    const marked=incident?[players.find(p=>p.id===incident.offenderId),players.find(p=>p.id===incident.victimId),incident]:[];
+    foulMarkers.forEach((mesh,i)=>{
+      mesh.visible=!!marked[i];if(mesh.visible){mesh.position.set(marked[i].x,.065+i*.01,marked[i].z);mesh.scale.setScalar(i===2?1.5:1);}
+    });
     selection.visible = !!selected && !options.menu && !options.replay && cameraInfo.mode!=='penalty';
     if (selected) {
       selection.position.set(selected.x, 0, selected.z); triangle.rotation.y = elapsed * 0.6;
@@ -490,17 +502,6 @@ export function createRenderer(canvas) {
       nextMarker.visible = !!candidate && candidate.id !== selected.id && !options.menu && !options.replay && b.owner !== selected.id;
       if (candidate) nextMarker.position.set(candidate.x, 0.045, candidate.z);
     } else {receiver.visible = passGuide.visible = passEndpoint.visible = false;passTargetId=null;passTargetName=null;passAimInfo=null;nextMarker.visible = false;}
-    const foul = state?.phase === 'restart' ? state.restart?.foul : null, foulAge = state?.phaseTime ?? Infinity;
-    foulMarkers.visible = !!foul && foulAge < FOUL_HIGHLIGHT_SECONDS && !options.menu && !options.replay;
-    if (foulMarkers.visible) {
-      const offender = players[foul.offender], victim = players[foul.victim], fade = clamp((FOUL_HIGHLIGHT_SECONDS - foulAge) / 0.6, 0, 1);
-      offenderRing.visible = !!offender; victimRing.visible = !!victim;
-      if (offender) offenderRing.position.set(offender.x, 0.05, offender.z);
-      if (victim) victimRing.position.set(victim.x, 0.05, victim.z);
-      foulSpot.position.set(foul.x, 0, foul.z);
-      const pulse = (elapsed * 1.6) % 1; foulPulse.scale.setScalar(1 + pulse * 1.4);
-      foulRed.opacity = 0.95 * fade; foulGold.opacity = 0.95 * fade; foulPulse.material.opacity = 0.8 * fade * (1 - pulse);
-    }
     updateBoard(state);
     if (Math.abs(camera.fov - cameraInfo.fov) > 0.001) {camera.fov = cameraInfo.fov; camera.updateProjectionMatrix();}
     camera.position.set(cameraInfo.position.x, cameraInfo.position.y, cameraInfo.position.z);
@@ -516,6 +517,7 @@ export function createRenderer(canvas) {
     cameraMode: cameraInfo.mode, cameraFov: camera.fov, cameraPosition: {...cameraInfo.position}, cameraTarget: {...cameraInfo.target}, cameraYaw: cameraInfo.yaw, cameraPitch: cameraInfo.pitch,
     ballVisualPosition:ball.position.toArray(),keeperPresentation:[0,11].map(id=>({id,lean:rigs[id].root.rotation.z,gloveCentre:rigs[id].heldBallAnchor.toArray()})),
     cameraForward: {x: Math.cos(cameraInfo.yaw), z: Math.sin(cameraInfo.yaw)}, hiddenPlayerId: null, cameraHeight: cameraInfo.height, cameraZoom: cameraInfo.zoom, passTargetId,passTargetName,passCharge:passAimInfo?.power??0,passAimTarget:passAimInfo?{...passAimInfo.target}:null,
+    foulMarkers:foulMarkers.filter(m=>m.visible).map(m=>m.position.toArray()),
     shotAimVisible: shotGuide.visible, shotAimKind:shotAimInfo?.kind??null, shotAimCurl:shotAimInfo?.curl??0, shotAimPath:shotAimInfo?shotTrajectory(shotAimInfo):null, shotAimTarget: shotAimInfo ? {...shotAimInfo.target} : null, shotAimOrigin: shotAimInfo ? {...shotAimInfo.origin} : null, shotAimPower: shotAimInfo?.power ?? 0};}
   resize(); updateBoard(null);
   return {render, resize, dispose, stats, audioView:()=>cameraInfo, prepareInput: cameraController.prepareInput};

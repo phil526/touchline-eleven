@@ -2,9 +2,17 @@
 
 **Find the space. Own the moment.** An original, playable 3D football exhibition: Northstar Athletic versus Ember Borough at Meridian Ground. Full 11-a-side throughout, offline human-versus-AI and two-human authoritative online rooms. Built as a compact prototype, with procedural art rather than commercial player assets.
 
-**Play:** [Touchline Eleven](https://touchline-eleven-meridian-261019.smart-brush-7237.chatgpt.site/) · **Source:** [private GitHub repository](https://github.com/phil526/touchline-eleven).
+**Play:** [Touchline Eleven](https://touchline-eleven-meridian-261019.delinquentuk.chatgpt.site/) · **Source:** [private GitHub repository](https://github.com/phil526/touchline-eleven).
+
+**Project record:** [dated change log](docs/CHANGELOG.md) · [image register and comparisons](docs/IMAGE-REGISTER.md) · [verification](docs/VERIFICATION.md).
+
+The October 30 character update adds continuously bending arms, sculpted facial features, detailed close-view hands, refined kits and boots, fabric weave, and more natural shoulder/hip movement. Penalty takers use a balanced waiting stance. Penalty and third-person cameras show the ball at its physical size; sideline views retain the enlarged ball for readability. Original images, material exports and earlier comparisons are kept in the image register.
 
 The October 20 update adds **ball rolls, body feints and fake shots**, **manual penalty goalkeeping with a repeatable keeper drill**, and **shot maps with outcome-based feedback**.
+
+The foul-tuning update lets glancing tackle contact play on and gives near-simultaneous ball contact a small spatial margin. Clear trips and tackles through a shielding player still award free kicks or penalties. AI defenders check for an exposed ball, jockey around a blocked path and commit briefly before striking. The restart panel keeps the named foul explanation separate from aiming controls, identifies whose ball it is, and briefly marks the fouling player, fouled player and incident location. Offside explanations also remain visible. Advantage is not implemented.
+
+The October 30 attacking-runs update gives wide attacks three coordinated options: a near-post run, a far-post run and a later cutback arrival. Runners target an onside position until release, then continue into the box during the delivery. The holding midfielder and a supporting teammate stay behind the move. Carry the ball down either wing, aim and use Pass, Through or Loft; the delivery stays under your control. Explicit one-twos and the intended receiver's movement take priority.
 
 | New action | Keyboard | Controller | Touch |
 |---|---|---|---|
@@ -84,7 +92,7 @@ Disconnects reserve a slot for 20 seconds and allow token-based reconnection in 
 
 ## Deploy
 
-**Static offline client:** publish the contents of `dist` on an HTTPS static host. All rendering and offline simulation files are included. A static host does not contain a persistent Node multiplayer process. The hosted offline client is available at [Play Touchline Eleven](https://touchline-eleven-meridian-261019.smart-brush-7237.chatgpt.site). The game is publicly playable; the GitHub source repository is private.
+**Static offline client:** publish the contents of `dist` on an HTTPS static host. All rendering and offline simulation files are included. A static host does not contain a persistent Node multiplayer process. The hosted offline client is available at [Play Touchline Eleven](https://touchline-eleven-meridian-261019.delinquentuk.chatgpt.site). The game is publicly playable; the GitHub source repository is private.
 
 **Multiplayer:** deploy the entire source to a host that supports a persistent Node process and WebSocket upgrades. Run `npm ci --omit=dev`, `npm run build`, then `npm start`. Use one process for this prototype. Rooms are in memory; restarting the process closes them. Do not distribute connections across independent workers without room-aware routing.
 

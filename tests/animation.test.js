@@ -9,6 +9,14 @@ const match = (p, ball = {}) => ({phase: 'playing', ball: {x: p.x, y: 0.225, z: 
 const position = node => node.getWorldPosition(new THREE.Vector3());
 const assertFinite = rig => {for (const part of rig.parts) assert.ok(part.node.matrixWorld.elements.every(Number.isFinite), 'Every batched body-part transform must remain finite');};
 
+test('penalty preparation keeps a balanced split stance without moving the taker or taking the kick',()=>{
+  const rig=createFootballer(9,0),p=player({id:9}),s=match(p,{owner:9,y:.11});s.phase='restart';s.restart={type:'penalty',taker:9};
+  const before=JSON.stringify({p,s});for(let i=0;i<120;i++)animateFootballer(rig,p,1/60,i/60,s);
+  assert.equal(JSON.stringify({p,s}),before);assertFinite(rig);
+  const feet=rig.legs.map(l=>position(l.foot));assert.ok(feet[0].z-feet[1].z>.2);
+  assert.ok(feet.every(f=>f.y>.04&&f.y<.065));assert.ok(rig.torso.rotation.x>.04);
+});
+
 test('throw-in preparation holds both hands by the ball and keeps both boots grounded through release',()=>{
  const rig=createFootballer(1,0),p=player({charge:1}),s=match(p,{y:1.8,z:.32,owner:p.id});
  s.phase='restart';s.restart={type:'throwIn',taker:p.id};

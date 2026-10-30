@@ -1,6 +1,40 @@
 # Verification report
 
-Updated 20 October 2026. Evidence is local unless explicitly stated otherwise. No physical device or public internet multiplayer certification is implied.
+Updated 30 October 2026. Evidence is local unless explicitly stated otherwise. No physical device or public internet multiplayer certification is implied.
+
+## Final combined source and GitHub integration — 30 October 2026
+
+The final combined suite passed **272/272 Node tests** after incorporating the four additional repository challenge cases. The six foul browser checks were rerun successfully on the merged production build, including the named Trip from behind/late-contact explanations, retained three-marker presentation, both teams' restarts and 844×390 / 568×320 layouts. Inspected final desktop and compact phone decisions. Evidence: `evidence/2026-10-30-referee/final-merged-tests.txt`, `foul-browser-report.json` and screenshots in the same folder.
+
+The merge preserves Codespaces setup and its same-origin WebSocket default, the repository's named foul categories/contact diagnostics, and the current bounded tackle tuning and clean-path AI. Existing category/ID metadata remains available alongside the new fields. The additional tests use contact positions within the tighter physical footprint and allow the AI to complete its route around the carrier. Codespaces itself was not started or externally tested. The character rendering code is unchanged from the seven model and four keeper browser checks below. Production build and whitespace checks passed.
+
+## Character presentation and visual archive — 30 October 2026
+
+The complete suite passed **268/268 Node tests**. New tests check continuous-arm influence bounds, shoulder/wrist attachment across elbow bends, mirrored geometry winding with positive instance scales, and a grounded penalty waiting stance without changes to authoritative state. Existing running/turning, sole clearance, throws, headers, volleys, kicks, slides, goalkeeper catches/punches and networking tests passed. Output: `evidence/2026-10-30-models/model-upgrade-tests.txt`.
+
+The model browser suite passed **seven checks**: detailed penalty figures, actual running in a full match, reduced broadcast geometry, production-asset front/back/three-quarter inspection, archived texture exports, 844×390 Low-quality phone penalty rendering, and no JavaScript/shader errors. The keeper/burst browser suite passed **four checks**, including real catch and punch outcomes with the ball between the gloves or rebounding away, keyboard movement after a midfield receipt, and no browser/shader errors. Reports and images are in `evidence/2026-10-30-models/`.
+
+Inspected the lineup, face/fabric detail, desktop and phone penalty views, and keeper saves. Broadcast models total **59,168 triangles / 18 player batches**. The two-near-player penalty fixture uses **74,448 triangles / 36 batches**, within the existing browser-test budget. Counts exclude stadium and shadow rendering. These headless Chromium checks use software rendering and touch emulation; they are not physical-phone frame-rate measurements.
+
+The production build and whitespace check passed. The dated [change log](CHANGELOG.md), [image register](IMAGE-REGISTER.md) and checksum manifest preserve the current captures, editable texture sources and earlier comparisons. No imported player likenesses, photorealism, motion capture or physical cloth simulation are claimed.
+
+## Coordinated attacking runs — 30 October 2026
+
+The combined update passed **265/265 Node tests**, including the foul changes below. Seven additional tests check distinct near-post, far-post and cutback roles on both wings, teams and halves; exclusion of the ball carrier; offside-aware targets and continued movement after release; cancellation on turnovers, stoppages, shots and expiry; priority for explicit one-twos and the intended receiver; actual movement without automatic passes; and the deeper defensive-mentality cutback position. Full output: `evidence/attacking-runs-tests.txt`.
+
+`tests/attacking-runs-browser-smoke.mjs` passed **four checks**: coordinated movement on both wings at 1366×900, the same at 844×390 with touch controls, continued support after actual keyboard crosses, and no JavaScript exceptions. Inspected desktop and phone captures. Evidence: `evidence/attacking-runs-browser-report.json` and `evidence/attacking-runs-*.png`. Phone checks use Chromium touch emulation. No physical phone or gamepad testing is claimed.
+
+The earlier gameplay feature browser suite also passed **11 checks** on 30 October after the foul changes (`evidence/foul-regression-browser-report.json`). Its fixture now waits for queued input cancellation to drain before issuing test actions. The production build and `git diff --check` passed. The foul comparison below was measured before adding coordinated attacking runs.
+
+## Fairer tackles, selective AI and persistent foul explanations — 20 October 2026
+
+The final suite passed **258/258 Node tests**. Seven additional tests exercise glancing standing/sliding contact without a turnover, the bounded spatial tolerance at different sweep lengths, clear trips and penalties with serialized attribution, AI clean-path requirements, jockeying around shielding, committed tackles that can win the ball or genuinely foul after a late turn, and cancellation when a human takes over the defender. Existing challenge, close-control, restart, penalty, networking and seeded full-match tests also pass. See `evidence/foul-tests.txt`.
+
+The new browser test passed **six checks**: actual simulation-generated fouls display a persistent explanation, ownership and separate controls; three pitch markers expire without dismissing the reason; taking the kick clears the panel; both teams' free kicks and penalties retain the appropriate instructions; 844×390 and 568×320 layouts fit and leave Shoot accessible; no JavaScript exceptions. Inspected desktop, compact phone free-kick and compact phone penalty captures. The report and screenshots are `evidence/foul-browser-report.json` and `evidence/foul-*.png`. This is Chromium touch emulation, not physical device verification.
+
+A before/after comparison used the same six seeds (17, 91, 313, 1729, 8128, 45678), standard difficulty, both teams controlled by AI, and 120 active seconds per match. All matches completed. Baseline: **42 fouls, 28 successful tackles, 68 shots**. Final tuning: **7 fouls, 22 successful tackles, 82 shots**. This small seeded sample is evidence of reduced unnecessary stoppages with continued defensive activity; it does not predict an exact reduction during human play. Inputs and results are retained in `evidence/foul-baseline.json` and `evidence/foul-after.json`.
+
+The production build passed. No advantage system or foul replay was added.
 
 ## Skill moves, penalty goalkeeper control and shot analysis — 20 October 2026
 

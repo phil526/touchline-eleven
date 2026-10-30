@@ -14,6 +14,8 @@ async function fixture(target,ownership='ours'){
   Object.assign(s.players[9],{x:15,z:0,facing:0,cooldown:0,stamina:1});Object.assign(s.players[20],{x:35,z:0,facing:Math.PI,cooldown:3});
   Object.assign(s.ball,{x:ownership==='ours'?15.55:35,y:.11,z:0,vx:0,vy:0,vz:0,owner:ownership==='ours'?9:20,lastTouch:ownership==='ours'?9:20,state:'controlled'});
  },ownership);
+ // Let the deliberate input-clear pulse drain before issuing the next action.
+ await target.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
 }
 async function camera(target,mode){await target.locator('#pause-open').click();await target.locator('#pause-settings').click();await target.locator('#camera-mode').selectOption(mode);await target.locator('#settings-dialog .dialog-close').click();await target.locator('#resume').click();await target.waitForFunction(mode=>__T11.stats().cameraMode===mode,mode);}
 async function goal(target){
@@ -37,12 +39,12 @@ try{
  const targets=[];
  for(const key of ['KeyW','KeyS']){
   await fixture(page);await page.keyboard.down(key);await page.keyboard.down('Space');
-  const aim=await(await page.waitForFunction(()=>{const r=__T11.stats();return r.shotAimTarget?{target:r.shotAimTarget,passTarget:r.passTargetId,power:__T11.getState().players[9].charge}:false;})).jsonValue();targets.push(aim.target.z);assert.equal(aim.passTarget,null);assert.ok(aim.power>0);
+  const aim=await(await page.waitForFunction(sign=>{const r=__T11.stats(),power=__T11.getState().players[9].charge;return r.shotAimTarget&&power>0&&Math.sign(r.shotAimTarget.z)===sign?{target:r.shotAimTarget,passTarget:r.passTargetId,power}:false;},key==='KeyW'?-1:1)).jsonValue();targets.push(aim.target.z);assert.equal(aim.passTarget,null);assert.ok(aim.power>0);
   if(key==='KeyW'){await freezeFrame(page);await page.screenshot({path:resolve(out,'shot-aim.png')});await page.evaluate(()=>__qaResume());}
   await page.keyboard.up('Space');await page.keyboard.up(key);await page.waitForFunction(()=>__T11.stats().shotAimTarget===null&&document.getElementById('charge-wrap').hidden);
  }
  assert.ok(targets[0]<-1&&targets[1]>1);mark('Charging shows a directional shot target and hides the passing preview; release clears both guide and power',{targets});
- await fixture(page);await page.evaluate(()=>{const s=__T11.getState(),p=s.players[9];s.offside={team:0,candidates:[9]};Object.assign(s.ball,{owner:null,state:'free',x:p.x,y:.11,z:p.z,vx:0,vy:0,vz:0,lastTouch:6});s.ballFlightTime=1;});await page.waitForFunction(()=>__T11.getState().restart?.reasonCode==='offside');await page.waitForFunction(()=>document.getElementById('banner-title').textContent==='OFFSIDE');assert.match(await page.locator('#banner-bottom').textContent(),/Offside/i);mark('Offside free kicks display their actual reason');
+ await fixture(page);await page.evaluate(()=>{const s=__T11.getState(),p=s.players[9];s.offside={team:0,candidates:[9]};Object.assign(s.ball,{owner:null,state:'free',x:p.x,y:.11,z:p.z,vx:0,vy:0,vz:0,lastTouch:6});s.ballFlightTime=1;});await page.waitForFunction(()=>__T11.getState().restart?.reasonCode==='offside');await page.waitForFunction(()=>document.getElementById('banner-title').textContent==='OFFSIDE');assert.match(await page.locator('#banner-reason').textContent(),/Offside/i);mark('Offside free kicks display their actual reason');
  let before=await goal(page);assert.deepEqual(await page.evaluate(()=>__T11.getState().score),[before[0]+1,before[1]]);await page.locator('#skip-replay').click();await page.waitForFunction(()=>!__T11.getReplay().active);assert.deepEqual(await page.evaluate(()=>__T11.getState().score),[before[0]+1,before[1]]);assert.equal(await page.locator('#goal-replay').isVisible(),false);mark('A scored goal starts one replay; Skip preserves the authoritative score');
  before=await goal(page);await freezeFrame(page);await page.screenshot({path:resolve(out,'goal-replay.png')});await page.evaluate(()=>__qaResume());await page.keyboard.press('Space');await page.waitForFunction(()=>!__T11.getReplay().active);assert.deepEqual(await page.evaluate(()=>__T11.getState().score),[before[0]+1,before[1]]);mark('Keyboard skips goal replay without creating another shot or score');
  await goal(page);await page.waitForFunction(()=>!__T11.getReplay().active);assert.equal(await page.locator('#goal-replay').isVisible(),false);await page.waitForTimeout(150);assert.equal(await page.evaluate(()=>__T11.getReplay().active),false);mark('Replay ends automatically without retriggering');

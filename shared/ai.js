@@ -3,6 +3,7 @@ import { clamp, length, distance, normal } from './math.js';
 import { attackDirection } from './rules.js';
 import { keeperPosition } from './goalkeeping.js';
 import {oneTwoTarget} from './one-two.js';
+import {attackingRunTarget} from './attacking-runs.js';
 
 const {halfLength:HL,halfWidth:HW} = PITCH;
 const ownerOf=s=>s.ball.owner===null?null:s.players[s.ball.owner]??null;
@@ -112,13 +113,15 @@ export function formationTarget(s,p,pressers) {
   const b=s.ball,dir=attackDirection(s,p.team),owner=ownerOf(s),possession=owner?.team===p.team;
   const [ax,az]=FORMATION[p.slot],mentality=mentalityOf(s,p.team);
   let tx=(ax+clamp(b.x*dir*0.28,-11,15)+mentality+(possession?8:0))*dir,tz=az*dir*(possession?1:0.88)+b.z*0.15;
-  const runTarget=oneTwoTarget(s,p);
+  const runTarget=oneTwoTarget(s,p),boxRun=attackingRunTarget(s,p);
   const isPresser=!possession&&pressers[p.team]?.[0]===p.id,isCover=!possession&&pressers[p.team]?.[1]===p.id;
   if(s.receiver?.[p.team]===p.id&&b.owner===null) {
     // After release the receiver follows the flight; rules retain the offside snapshot.
     const flight=clamp(distance(p,b)/Math.max(length(b.vx,b.vz),5),0.12,0.65);tx=b.x+b.vx*flight;tz=b.z+b.vz*flight;
   } else if(runTarget) {
     tx=runTarget.x;tz=runTarget.z;
+  } else if(boxRun) {
+    tx=boxRun.x;tz=boxRun.z;
   } else if(isPresser) {
     const lead=owner?0.14:clamp(distance(p,b)/Math.max(length(b.vx,b.vz),8),0.12,0.4);tx=b.x+b.vx*lead;tz=b.z+b.vz*lead;
   } else if(isCover) {
@@ -129,7 +132,7 @@ export function formationTarget(s,p,pressers) {
     const mark=defensiveMarks(s,p.team,pressers).get(p.id);
     if(mark) {tx=Math.min(tx*dir+6,mark.x*dir)*dir;tz=mark.z;}
   }
-  return {x:clamp(tx,-HL+3,HL-3),z:clamp(tz,-HW+2,HW-2),isPresser};
+  return {x:clamp(tx,-HL+3,HL-3),z:clamp(tz,-HW+2,HW-2),isPresser,attackingRun:!runTarget?boxRun?.role??null:null,runSprint:!runTarget&&!!boxRun?.sprint};
 }
 
 export function keeperTarget(s,p) {

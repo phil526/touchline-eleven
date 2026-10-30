@@ -1,6 +1,6 @@
 import { TEAMS, PITCH, FORMATION } from './config.js';
 import { clamp, length, distance, normal, angleDiff } from './math.js';
-import { attackDirection, getMatchClock, offsideAtRelease, foulAward, boundaryAward, challengeContacts } from './rules.js';
+import { attackDirection, getMatchClock, offsideAtRelease, foulAward, boundaryAward, challengeContacts, standingChallengePath, cleanStandingChallenge } from './rules.js';
 import { integrateBall, firstBoundaryCrossing, goalLineOutcome } from './ball.js';
 import { chooseReceiver, selectPressers, formationTarget, keeperTarget } from './ai.js';
 import { shotAim, withShotSpread, shotType } from './shooting.js';
@@ -15,12 +15,11 @@ import {updatePenaltyAim} from './penalties.js';
 import {startSkill,updateSkill,skillBallOffset} from './skills.js';
 import {recordShot,finishShot,settleShot} from './shot-log.js';
 import {updatePenaltyKeeper,manualKeeper} from './keeper-control.js';
+import {updateAttackingRuns} from './attacking-runs.js';
 
 export { attackDirection, getMatchClock };
 
 const {halfLength:HL,halfWidth:HW,ballRadius:BR} = PITCH;
-// Per-second chance an AI defender lunges in without a clean route to the ball.
-const AI_RASH_TACKLE_RATE = 0.12;
 const validTactic = x => ['defensive','balanced','attacking'].includes(x)?x:'balanced';
 function random(s) { s.rng=(Math.imul(s.rng,1664525)+1013904223)>>>0; return s.rng/4294967296; }
 function recordSound(s,type,data={}) {
@@ -43,12 +42,13 @@ export function createMatch(options={}) {
   return s;
 }
 function kickoffPositions(s,team) {
+  s.attackSupport=[null,null];
   s.offside=null;s.receiver=[null,null];s.pendingSwitch=[null,null];s.passFrom=null;s.passTeam=null;
   s.passHoldLatch=[false,false];s.runs=[null,null];
   for(const p of s.players) {
     const dir=attackDirection(s,p.team); const [ax,az]=FORMATION[p.slot];
     p.x=dir*(p.slot>7?-Math.abs(ax)*0.6:ax);p.z=az*dir;p.vx=0;p.vz=0;p.facing=dir>0?0:Math.PI;p.anim='idle';p.actionTime=0;p.actionDuration=0;p.charge=0;p.shotType=null;p.cooldown=0;p.shotLatch=false;p.touchTime=0;p.receiveTime=0;p.touchTick=-100;p.controlMode='normal';p.slideTime=0;p.aerial=null;p.slideHit=false;
-    clearPassCharge(p);p.passLatch=false;p.possessionBurst=0;p.savePenalty=null;p.skill=null;p.skillCooldown=0;p.penaltyDive=null;
+    clearPassCharge(p);p.passLatch=false;p.possessionBurst=0;p.savePenalty=null;p.skill=null;p.skillCooldown=0;p.penaltyDive=null;p.aiChallenge=null;
   }
   const taker=s.players[team*11+9];taker.x=-attackDirection(s,team)*0.65;taker.z=0;
   const support=s.players[team*11+7];support.x=-attackDirection(s,team)*3;support.z=4;
@@ -157,19 +157,15 @@ function switchPlayer(s,team,mx=0,mz=0) {
   if(best>=0)s.selected[team]=best;
   s.pendingSwitch[team]=null;
 }
-function foulDescription(offender,victim,sliding,fromBehind) {
-  if(sliding)return fromBehind?{kind:'slideBehind',label:'Slide from behind',reason:`Slide from behind: ${offender.name}'s slide went through ${victim.name} before the ball.`}
-    :{kind:'lateSlide',label:'Late slide',reason:`Late slide: ${offender.name}'s slide took ${victim.name}'s legs before the ball.`};
-  return fromBehind?{kind:'trip',label:'Trip from behind',reason:`Trip from behind: ${offender.name}'s standing tackle caught ${victim.name}'s heels before the ball.`}
-    :{kind:'lateTackle',label:'Late standing tackle',reason:`Late standing tackle: ${offender.name} contacted ${victim.name}'s legs before the ball.`};
-}
-function foul(s,offender,victim,sliding=false,fromBehind=false) {
-  s.stats.fouls[offender.team]++;const award=foulAward(s,victim),at={x:victim.x,z:victim.z};
-  const {kind,label,reason}=foulDescription(offender,victim,sliding,fromBehind);
+function foul(s,offender,victim,sliding=false) {
+  s.stats.fouls[offender.team]++;const award=foulAward(s,victim);
+  const fromBehind=(offender.x-victim.x)*Math.cos(victim.facing)+(offender.z-victim.z)*Math.sin(victim.facing)<-0.25;
+  const kind=sliding?(fromBehind?'slideBehind':'lateSlide'):(fromBehind?'trip':'lateTackle');
+  const label=sliding?(fromBehind?'Slide from behind':'Late slide'):(fromBehind?'Trip from behind':'Late standing tackle');
+  const incident={offenderId:offender.id,victimId:victim.id,offender:offender.id,victim:victim.id,x:victim.x,z:victim.z,kind,label,challengeKind:sliding?'slide':'standing',fromBehind};
   event(s,'foul',award.type==='penalty'?`Penalty to ${TEAMS[victim.team].abbr}`:`Foul by ${offender.name}`);
-  beginRestart(s,award.type,award.team,award.x,award.z,reason,'foul');
-  // Presentation-only detail: who was involved and where the contact happened.
-  s.restart.foul={offender:offender.id,victim:victim.id,x:at.x,z:at.z,kind,label};
+  beginRestart(s,award.type,award.team,award.x,award.z,`${label}: ${offender.name}'s ${sliding?'slide':'standing tackle'} contacted ${victim.name}'s ${fromBehind?'heels':'legs'} before the ball.`,'foul');
+  s.restart.foul=incident;
 }
 function resolveChallenge(s,p,start,end,sliding=false) {
   const contact=challengeContacts(s,p,start,end,sliding);
@@ -183,18 +179,14 @@ function resolveChallenge(s,p,start,end,sliding=false) {
     if(owner)owner.cooldown=Math.max(owner.cooldown,0.5);
     event(s,'tackle',`${p.name} ${sliding?'slides to clear':'wins'} the ball${contact.contested?' in a close challenge':''}`,{kind:sliding?'slide':'tackle'});return true;
   }
-  // Light edge contact from the front or side is play-on: the tackle simply misses.
-  if(contact.opponent&&!contact.light){foul(s,p,contact.opponent,sliding,contact.fromBehind);return true;}
+  if(contact.opponent){foul(s,p,contact.opponent,sliding);return true;}
   return false;
-}
-function standingTacklePath(p,facing=p.facing) {
-  const nx=Math.cos(facing),nz=Math.sin(facing),reach=1.2+p.attrs.tackling/500;
-  return [{x:p.x+nx*0.2,z:p.z+nz*0.2},{x:p.x+nx*reach,z:p.z+nz*reach}];
 }
 function tackle(s,p) {
   if(p.cooldown>0||p.actionTime>0)return;
   p.anim='tackle';p.actionTime=p.actionDuration=0.55;p.cooldown=1.15;
-  resolveChallenge(s,p,...standingTacklePath(p));
+  const {start,end}=standingChallengePath(p);
+  resolveChallenge(s,p,start,end);
 }
 function startSlide(p,input) {
   if(p.cooldown>0||p.actionTime>0)return;
@@ -220,7 +212,8 @@ function updateSlide(s,p,dt) {
   }
 }
 function beginRestart(s,type,team,x,z,reason='',reasonCode=null) {
-  finishShot(s,'missed');s.penaltyKeeper=null;for(const p of s.players){p.skill=null;p.penaltyDive=null;}
+  s.attackSupport=[null,null];
+  finishShot(s,'missed');s.penaltyKeeper=null;for(const p of s.players){p.skill=null;p.penaltyDive=null;p.aiChallenge=null;}
   s.phase='restart';s.phaseTime=0;s.offside=null;s.passFrom=null;s.passTeam=null;s.receiver=[null,null];s.pendingSwitch=[null,null];
   const dir=attackDirection(s,team);
   if(type==='goalKick'){x=-dir*(HL-5.5);z=clamp(z,-9,9);}
@@ -417,8 +410,17 @@ function keeperAI(s,p,dt,isHuman) {
 }
 function aiIntent(s,p,pressers,dt) {
   const b=s.ball,dir=attackDirection(s,p.team),owner=b.owner===null?null:s.players[b.owner];
+  p.defensiveFacing=null;
   const easy=s.options.difficulty==='easy'&&s.options.humans[1-p.team];
   if(p.role==='GK')return keeperAI(s,p,dt,false)??[0,0,false];
+  if(p.aiChallenge) {
+    if(owner?.team===p.team||p.aiChallenge.remaining>.045&&!cleanStandingChallenge(s,p))p.aiChallenge=null;
+    else {
+      p.aiChallenge.remaining-=dt;p.defensiveFacing=p.aiChallenge.facing;
+      if(p.aiChallenge.remaining<=0){p.facing=p.aiChallenge.facing;p.aiChallenge=null;tackle(s,p);}
+      return [0,0,false,true];
+    }
+  }
   if(owner?.id===p.id) {
     p.aiTime-=dt; const goalDist=HL-p.x*dir;
     if(p.aiTime<=0&&p.cooldown<=0) {
@@ -430,23 +432,28 @@ function aiIntent(s,p,pressers,dt) {
     p.targetX=dir*(HL-5);p.targetZ=p.z*0.4;
     const [nx,nz]=normal(p.targetX-p.x,p.targetZ-p.z);return[nx,nz,!easy&&Math.abs(p.z)>10];
   }
-  let {x:tx,z:tz,isPresser}=formationTarget(s,p,pressers),jockey=false,face=null;
-  if(owner&&owner.team!==p.team&&distance(p,owner)<3) {
-    // Commit only when the standing tackle would reach the ball before the body.
-    const clean=challengeContacts(s,p,...standingTacklePath(p)).ballFirst;
-    // A rare mistimed lunge keeps defending human rather than perfect.
-    if(p.cooldown<=0&&(clean?random(s)<dt*(easy?0.7:1.6):distance(p,owner)<1.55&&random(s)<dt*AI_RASH_TACKLE_RATE))tackle(s,p);
-    else if(!clean&&isPresser) {
-      // Jockey: hold goal-side of a shielding attacker, otherwise step round to
-      // the exposed ball side and face it so a clean angle opens up.
-      const [gx,gz]=normal(-dir*HL-owner.x,-owner.z),[bx,bz]=normal(b.x-owner.x,b.z-owner.z);
-      ({x:tx,z:tz}=owner.shielding?{x:owner.x+gx*1.6,z:owner.z+gz*1.6}:{x:b.x+bx,z:b.z+bz});
-      jockey=true;face=Math.atan2(b.z-p.z,b.x-p.x);
+  let {x:tx,z:tz,isPresser,runSprint,attackingRun}=formationTarget(s,p,pressers),jockey=false;
+  p.attackingRun=attackingRun;
+  if(owner&&owner.team!==p.team&&distance(p,owner)<2.6) {
+    const clean=cleanStandingChallenge(s,p);
+    if(clean&&p.cooldown<=0&&p.actionTime<=0&&random(s)<dt*(easy?0.7:2.5)) {
+      // Commit to the observed opening, then resolve real contact after a
+      // short reaction. A carrier can escape or turn into a genuinely late poke.
+      p.aiChallenge={remaining:(easy?.09:.035)+(100-p.attrs.tackling)*.0002,facing:p.facing};
+      return [0,0,false,true];
+    }
+    else if(!clean&&(isPresser||distance(p,owner)<1.6)) {
+      // Stay outside the carrier's body and work around to the exposed side.
+      // Facing remains on the ball while the feet shuffle sideways.
+      const around=Math.atan2(p.z-owner.z,p.x-owner.x),exposed=Math.atan2(b.z-owner.z,b.x-owner.x);
+      const angle=around+clamp(angleDiff(exposed,around),-.5,.5);
+      tx=owner.x+Math.cos(angle)*1.25;tz=owner.z+Math.sin(angle)*1.25;
+      jockey=true;p.defensiveFacing=Math.atan2(b.z-p.z,b.x-p.x);
     }
   }
   p.targetX=tx;p.targetZ=tz;
   const [nx,nz]=normal(tx-p.x,tz-p.z);const scale=clamp(length(tx-p.x,tz-p.z)*0.6,0,1);
-  return[nx*scale,nz*scale,!jockey&&(!!oneTwoTarget(s,p)&&length(tx-p.x,tz-p.z)>2||isPresser&&!easy&&distance(p,b)>4),jockey,face];
+  return[nx*scale,nz*scale,!jockey&&(runSprint||!!oneTwoTarget(s,p)&&length(tx-p.x,tz-p.z)>2||isPresser&&!easy&&distance(p,b)>4),jockey];
 }
 function resolvePlayerCollisions(s) {
   for(let i=0;i<s.players.length;i++)for(let j=i+1;j<s.players.length;j++) {
@@ -550,6 +557,7 @@ export function stepMatch(s,inputs=[null,null],dt=1/60) {
   const actions=[cleanInput(inputs[0]),cleanInput(inputs[1])];
   s.passHoldLatch??=[false,false];
   pruneRuns(s);
+  updateAttackingRuns(s);
   for(const p of s.players)if(s.phase!=='playing'||s.selected[p.team]!==p.id||inputs[p.team]==null||actions[p.team].cancelCharge||actions[p.team].switch)p.firstTime=null;
   if(s.phase==='fulltime'){finishPassInput(s,actions,inputs);s.previous=actions;return s;}
   for(const p of s.players){p.skillCooldown=Math.max(0,(p.skillCooldown||0)-dt);if(p.skill&&(s.phase!=='playing'||s.ball.owner!==p.id)){p.skill=null;p.actionTime=0;}p.possessionBurst=Math.max(0,(p.possessionBurst||0)-dt);p.shielding=false;p.cooldown=Math.max(0,p.cooldown-dt);p.actionTime=Math.max(0,p.actionTime-dt);p.receiveTime=Math.max(0,(p.receiveTime||0)-dt);if(p.aerial){p.aerial.age+=dt;if(p.aerial.age>AERIAL_DURATION||s.phase!=='playing')p.aerial=null;}}
@@ -589,6 +597,7 @@ export function stepMatch(s,inputs=[null,null],dt=1/60) {
       const human=s.options.humans[p.team]&&inputs[p.team]!=null&&s.selected[p.team]===p.id&&!(s.penaltyKeeper?.id===p.id&&s.penaltyKeeper.assisted);
       if(p.anim==='slide'&&p.actionTime>0)updateSlide(s,p,dt);
       else if(human) {
+        p.aiChallenge=null;
         if(p.role==='GK')keeperAI(s,p,dt,true);
         humanAction(s,p,actions[p.team],s.previous[p.team],dt);
         if(s.phase==='playing') {
@@ -600,8 +609,12 @@ export function stepMatch(s,inputs=[null,null],dt=1/60) {
           const attacking=p.x*attackDirection(s,p.team)>22;
           startAerial(s,p,neutralInput(),attacking?'shot':'clear');
         }
-        const [mx,mz,sprint,jockey,face]=aiIntent(s,p,pressers,dt);
-        if(s.phase==='playing'){movePlayer(p,mx,mz,sprint,!!jockey,dt,s.ball.owner===p.id);if(Number.isFinite(face)&&p.actionTime<=0)p.facing+=clamp(angleDiff(face,p.facing),-dt*10,dt*10);}
+        const [mx,mz,sprint,jockey]=aiIntent(s,p,pressers,dt);
+        if(s.phase==='playing'){
+          const facing=p.facing;
+          movePlayer(p,mx,mz,sprint,jockey,dt,s.ball.owner===p.id);
+          if(Number.isFinite(p.defensiveFacing))p.facing=facing+clamp(angleDiff(p.defensiveFacing,facing),-dt*11,dt*11);
+        }
       }
       if(s.phase!=='playing')break;
     }

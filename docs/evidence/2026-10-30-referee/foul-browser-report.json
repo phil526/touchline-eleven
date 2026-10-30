@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "Real foul retains named explanation, awarded team, restart controls and three pitch markers",
+    "Markers expire; explanation stays while awaiting input and clears after taking the kick",
+    "Both teams and both penalty directions retain their explanation alongside relevant controls",
+    "844×390 phone decisions fit and leave shot controls accessible",
+    "568×320 phone decisions fit and leave shot controls accessible",
+    "No browser JavaScript exceptions"
+  ],
+  "errors": []
+}

@@ -1,0 +1,754 @@
+{
+  "generatedAt": "2026-10-30T08:53:32.071Z",
+  "description": "Tracked source artwork, exported procedural maps and retained verification captures. See IMAGE-REGISTER.md and VERIFICATION.md for provenance and test context.",
+  "images": [
+    {
+      "path": "assets/mark.svg",
+      "kind": "original editable artwork",
+      "bytes": 189,
+      "sha256": "5e8fe6050f324175a695e54cd9fba3659cd9d8d4d55558440feb6ab24737dec4"
+    },
+    {
+      "path": "assets/title-stadium.svg",
+      "kind": "original editable artwork",
+      "bytes": 97253,
+      "sha256": "671f58235b147fdc61a8178e2071156eb8c3a1e4858f241fc87541a8f496efd0"
+    },
+    {
+      "path": "docs/evidence/2026-10-30-models/keeper-penalty-catch.png",
+      "kind": "game verification capture",
+      "bytes": 391249,
+      "sha256": "fdbaba61d26e163e509b118500d8d3f381c86e419d7fa6dfc01ff6006da98464",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/2026-10-30-models/keeper-penalty-punch.png",
+      "kind": "game verification capture",
+      "bytes": 391796,
+      "sha256": "5fc746aaaa2b86c07c5463ecf9f426652c7a568d17828fb09ac5b7bdf3d4c8bf",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/2026-10-30-models/material-fabric.png",
+      "kind": "original generated texture export",
+      "bytes": 11673,
+      "sha256": "337ad2dadcb3cd9e394dc908c0f0f3efc1a55085c37d8d28312adc2f9f955b54",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "path": "docs/evidence/2026-10-30-models/material-face.png",
+      "kind": "original generated texture export",
+      "bytes": 27219,
+      "sha256": "c0275dfca311eabf758919b3fd08a2692ea97098799fb39601c2d0c5d46c1b7e",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "docs/evidence/2026-10-30-models/material-weave.png",
+      "kind": "original generated texture export",
+      "bytes": 1843,
+      "sha256": "87b844e0e78127a9b32a0a2f85eee15d545c68a5cd80ec1a89c59f05a467db6f",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "path": "docs/evidence/2026-10-30-models/models-face-detail.png",
+      "kind": "game verification capture",
+      "bytes": 269818,
+      "sha256": "dad6bc4fea30bab7c70b746534cc03887e2ea1899e191846457a25131b219a2e",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/2026-10-30-models/models-gameplay-broadcast.png",
+      "kind": "game verification capture",
+      "bytes": 881225,
+      "sha256": "059772a2fb67fba49e1bb1b3ebf0641e4ffbac1d5074a697d97cbf1fc9efc23f",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/2026-10-30-models/models-gameplay-running.png",
+      "kind": "game verification capture",
+      "bytes": 496889,
+      "sha256": "c77a0a755514e6e6e0b2dde1a2f58823e5be02dc67337f40b790258af9856e15",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/2026-10-30-models/models-lineup.png",
+      "kind": "game verification capture",
+      "bytes": 149061,
+      "sha256": "3a33b5911a05e131d31ffd732cffc34e75ca73bc3bc7247c755fc96afb2abfa3",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/2026-10-30-models/models-penalty-phone.png",
+      "kind": "game verification capture",
+      "bytes": 197427,
+      "sha256": "81b177925931c844fe304ddcc540c67cf659c50b48178199701f3e95d5ee2b38",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/evidence/2026-10-30-models/models-penalty.png",
+      "kind": "game verification capture",
+      "bytes": 449364,
+      "sha256": "eb58d7a4b783f9c5e5515aad17ecb7a31d145efe14fdcf45ce0c46acd4ce2459",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/2026-10-30-models/possession-burst.png",
+      "kind": "game verification capture",
+      "bytes": 839920,
+      "sha256": "a9cfe8754f28c3a2ceb76caef6c32b0eae32eb144937039403a16a31289d7a79",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/2026-10-30-referee/foul-decision-desktop.png",
+      "kind": "game verification capture",
+      "bytes": 958954,
+      "sha256": "852831e806b73d65c8c3191e9f42e6696fba5003dd60f762e858f54703b7554b",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/2026-10-30-referee/foul-free-kick-phone-568.png",
+      "kind": "game verification capture",
+      "bytes": 172204,
+      "sha256": "97f88073c6980888abfaf70e0614915d7076331a29eb3ac992b3cf71d30cc952",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "path": "docs/evidence/2026-10-30-referee/foul-free-kick-phone-844.png",
+      "kind": "game verification capture",
+      "bytes": 323881,
+      "sha256": "9318537d244fe118fe3a2c1cdc588fe9f4df0eddc388f8fb4fdf6322a3be59dc",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/evidence/2026-10-30-referee/foul-penalty-phone-568.png",
+      "kind": "game verification capture",
+      "bytes": 128733,
+      "sha256": "fb02fa5ed210eeafff7b174cd78b67e7e924a7a16e6774558ea9efcbb2e971fa",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "path": "docs/evidence/2026-10-30-referee/foul-penalty-phone-844.png",
+      "kind": "game verification capture",
+      "bytes": 196911,
+      "sha256": "916d51708a07ea3309a71427d664b6e65cca816d8fc089792f209d56e7cbaf77",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/evidence/aerial-animations.png",
+      "kind": "game verification capture",
+      "bytes": 106640,
+      "sha256": "72dde9b4849276c07cf73f0222b7d66d5953cd786eb9491bbf3907bc40da165c",
+      "width": 1440,
+      "height": 660
+    },
+    {
+      "path": "docs/evidence/animation-poses.png",
+      "kind": "game verification capture",
+      "bytes": 64722,
+      "sha256": "d3988f16e15d8f66207bf4781d124782258af7cd030a9d677e295d969bae7571",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/attacking-runs-1366-left.png",
+      "kind": "game verification capture",
+      "bytes": 709270,
+      "sha256": "cb62b2d0d41efaf531698160b6f772423c640d1892130999216a06eb31148c98",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/attacking-runs-1366-right.png",
+      "kind": "game verification capture",
+      "bytes": 753146,
+      "sha256": "2d1ec6fd438e9fca73d4c01dbbb44a7d7faf13f9c431d7c217dbd94927102aa6",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/attacking-runs-844-left.png",
+      "kind": "game verification capture",
+      "bytes": 301314,
+      "sha256": "4bb5f6bb598dcbb81991c307ba7f7714093ba9a8d8d91101d48e078920b48c07",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/evidence/attacking-runs-844-right.png",
+      "kind": "game verification capture",
+      "bytes": 277999,
+      "sha256": "b66507576479cb2ecd3d8788d58118d56abbaeeb9eb5b42bcd71617c992bc64f",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/evidence/charged-pass-touch.png",
+      "kind": "game verification capture",
+      "bytes": 313716,
+      "sha256": "091da3e202e96c72c6025a66f17793a696eea9a7c927af8731c76453bd2d974e",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/evidence/charged-through.png",
+      "kind": "game verification capture",
+      "bytes": 843432,
+      "sha256": "2e56fb8dc70a5cd05a48ad10e8b23caf614ecb5ecc1037a742008f188beaf88d",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "path": "docs/evidence/chip-guide.png",
+      "kind": "game verification capture",
+      "bytes": 846132,
+      "sha256": "461a132e2ec86f0aeb759f8664f37a6e8e07d4474744cedff82dc523c11caee3",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "path": "docs/evidence/chip-touch-568.png",
+      "kind": "game verification capture",
+      "bytes": 170317,
+      "sha256": "2371ac145da22e89df34e2f9ebcb201f5fe619bd7f2bac9255e66d72a50ec2d7",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "path": "docs/evidence/corner-small-touch.png",
+      "kind": "game verification capture",
+      "bytes": 177161,
+      "sha256": "a4fe16e81e5a851cbafab6621de8249b0c4a013dcfbafc5945608ddda6d20982",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "path": "docs/evidence/custom-controls-small-phone.png",
+      "kind": "game verification capture",
+      "bytes": 174620,
+      "sha256": "285d44da4ff2c43e363dc449930a2a9718b9765e3095cdac0a4bbcc428f6dd8c",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "path": "docs/evidence/finesse-guide.png",
+      "kind": "game verification capture",
+      "bytes": 853193,
+      "sha256": "12f7e2c1f65241a69def50860ebb078cfd3b2add5a9e4e4ebdc312c00f8f21fd",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "path": "docs/evidence/foul-decision-desktop.png",
+      "kind": "game verification capture",
+      "bytes": 957437,
+      "sha256": "9abf6b2ab56daf24ba89b665a9cc4e717bcf944f0c966da8f996f9e118ce31bc",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/foul-free-kick-phone-568.png",
+      "kind": "game verification capture",
+      "bytes": 172322,
+      "sha256": "a0b521e90f0ac7d723a8d198044c38afcb7894bc5a2e0fe58ff5302ecc8eb0a2",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "path": "docs/evidence/foul-free-kick-phone-844.png",
+      "kind": "game verification capture",
+      "bytes": 322680,
+      "sha256": "7237021797bcf4b7dbea48b172c6bb48f498857c6075e79cb0faab18f4476442",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/evidence/foul-penalty-phone-568.png",
+      "kind": "game verification capture",
+      "bytes": 128585,
+      "sha256": "f967d2caf308178994f98083bb981321640fa938bbcc377452f2406107f954b8",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "path": "docs/evidence/foul-penalty-phone-844.png",
+      "kind": "game verification capture",
+      "bytes": 197133,
+      "sha256": "b98d033caff5c6f12bcad21af5ba74e253409ee844e7f4870f1908238c69e978",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/evidence/free-kick-pass.png",
+      "kind": "game verification capture",
+      "bytes": 1036448,
+      "sha256": "29fa3c1bb7eeaa8444a683eccc905a55e15c5e51f298cecfb2bec187764bdba9",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/free-kick-shot.png",
+      "kind": "game verification capture",
+      "bytes": 1039988,
+      "sha256": "ebdfbddb6c04d2bea9de134b9fa5d09b1a2056c232e49c46dafa6f841d0e8e10",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/goal-replay-endpoint.png",
+      "kind": "game verification capture",
+      "bytes": 606113,
+      "sha256": "ad4eba72ce8c2e8f5013e85404c2c5db9f0e50de09af53ebc7487f346311956e",
+      "width": 1100,
+      "height": 720
+    },
+    {
+      "path": "docs/evidence/goal-replay.png",
+      "kind": "game verification capture",
+      "bytes": 753857,
+      "sha256": "d1a385dcf44c84bc84697af62f7ac501d647cdf5e6bc6cc91d59dd90f5ec2764",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "path": "docs/evidence/keeper-penalty-catch.png",
+      "kind": "game verification capture",
+      "bytes": 390733,
+      "sha256": "b93026f953376cdb9ad2e8938dd079cb33fadaa2de6dc6fdf181746b77dcfde5",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/keeper-penalty-punch.png",
+      "kind": "game verification capture",
+      "bytes": 392405,
+      "sha256": "06491f910b37c5bb73f2175d318e157711729a945dd93014bf6d620ccdb287ec",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/keeper-phone-568.png",
+      "kind": "game verification capture",
+      "bytes": 127065,
+      "sha256": "6db57101081c9fea9e975596669b9eb5b130758475f18b1280aed24b0278cebd",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "path": "docs/evidence/keeper-phone-844.png",
+      "kind": "game verification capture",
+      "bytes": 190033,
+      "sha256": "0a1bd7f20ffa3b785bae4656dda671e8013eec522de2b44ad5edd32d722ac6b9",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/evidence/keeper-practice-desktop.png",
+      "kind": "game verification capture",
+      "bytes": 421815,
+      "sha256": "925f638c346f54c9a73db61a48f6c7893440bcbecebcd245a8503fa764d6aa26",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/menu-online-phone.png",
+      "kind": "game verification capture",
+      "bytes": 183735,
+      "sha256": "28901e7e0185002044cb58fb0cfc81a04e9c654c414f07db076d26cc4828c563",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "path": "docs/evidence/menu-pause-phone.png",
+      "kind": "game verification capture",
+      "bytes": 97268,
+      "sha256": "483df573fb3be08a0e17b8464e56125f9622ecd4f8599cf8b660b2d224cc702e",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "path": "docs/evidence/menu-settings.png",
+      "kind": "game verification capture",
+      "bytes": 397737,
+      "sha256": "c24bcea29ccd91cbba8bf50e4ee73cc13c46a59f2b1785f74ad70d4ba1262d9a",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/menu-setup.png",
+      "kind": "game verification capture",
+      "bytes": 631464,
+      "sha256": "13a0f4685f1bcb13925ee47702d2a42e271a67baef9670501c729ce83a9f102b",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/mobile-emulation.png",
+      "kind": "game verification capture",
+      "bytes": 325308,
+      "sha256": "b3efed5916354f0e907cbe17c8d5e43b6b45e201368458bc32b894bf95ed87b1",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/evidence/models-gameplay-broadcast.png",
+      "kind": "game verification capture",
+      "bytes": 889206,
+      "sha256": "dcb4afd9917c9677ea8aa22a5325ab2e04d29005f62a32248eb4b7a5dc365428",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/models-gameplay-running.png",
+      "kind": "game verification capture",
+      "bytes": 499842,
+      "sha256": "57802414e9dafdd2334a877391c80cd4cc553ccf035575a7f1a6d26715991fd3",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/models-lineup.png",
+      "kind": "game verification capture",
+      "bytes": 150559,
+      "sha256": "a80aac1c84da2a22979794169bd1385ab0ec9bffb987e12bbfd5abaae2a5b1cf",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/models-penalty-phone.png",
+      "kind": "game verification capture",
+      "bytes": 197865,
+      "sha256": "9baa355d2353052a1ddbe05dfb2c6fccff8c81d87fa25da5c2265a488b6db5c3",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/evidence/models-penalty.png",
+      "kind": "game verification capture",
+      "bytes": 452140,
+      "sha256": "d2ab6fc87e9d0134b7b4fb6bc2c7c34badcf6c46ff2701def879be78f7452cf6",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/one-two-keyboard.png",
+      "kind": "game verification capture",
+      "bytes": 1042529,
+      "sha256": "bf7da7deeea8df98a5652171c533f8139cb51b420689f9cfa6393624ceab0a1e",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/one-two-touch.png",
+      "kind": "game verification capture",
+      "bytes": 326829,
+      "sha256": "5180b15d652737d6a344d40d859618965a7962184ce2f8edb37133e36f4d8c8c",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/evidence/penalty-keyboard.png",
+      "kind": "game verification capture",
+      "bytes": 914446,
+      "sha256": "73cba5f92794f634bc53853affd5850a37e216e4610db15a15297ef0bf475c87",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/penalty-practice-desktop.png",
+      "kind": "game verification capture",
+      "bytes": 446008,
+      "sha256": "3b3ba6b2abdbddab74c13325250cbc6684835ec2eb547c43a53782706d331b3c",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/penalty-practice-phone.png",
+      "kind": "game verification capture",
+      "bytes": 197068,
+      "sha256": "036b025de48a1d8817893cf66f89c12923407faf2d8bbc8bd72b1bd858ff833c",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/evidence/penalty-practice-small-phone.png",
+      "kind": "game verification capture",
+      "bytes": 127212,
+      "sha256": "1d4b5d2d6a58b4b4b074911825a78114f960a7710168d01083edd64b32af7090",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "path": "docs/evidence/penalty-small-third-person.png",
+      "kind": "game verification capture",
+      "bytes": 115670,
+      "sha256": "ea4cbd84f47b91fa7f4fd1d5c17ae7a094e7cfafe386d512c1bd5b1e445fdd96",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "path": "docs/evidence/penalty-touch.png",
+      "kind": "game verification capture",
+      "bytes": 286586,
+      "sha256": "c674b58ab7978553a757bdf7944167a440b2abc4463fd37a96c57549fd30e759",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/evidence/penalty-view-keyboard.png",
+      "kind": "game verification capture",
+      "bytes": 400563,
+      "sha256": "147c1d4a4ee97c050b1ecd6f1de32229ac3ea236479b7c62cbc59c18559c8937",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/penalty-view-small-phone.png",
+      "kind": "game verification capture",
+      "bytes": 126135,
+      "sha256": "35a4639664479f9c86621e7557a557977e8f58058de21fbf424b90311b16552b",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "path": "docs/evidence/possession-burst.png",
+      "kind": "game verification capture",
+      "bytes": 838600,
+      "sha256": "ce46c3a00b24d0ad040dd3f371b89e58bf62daa97dde3c3aabc971a35281c604",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/practice-shooting.png",
+      "kind": "game verification capture",
+      "bytes": 866903,
+      "sha256": "95b12730705ab5a1ca66e2b7281708df09e757a6122ea657904d9c975f8aff2a",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "path": "docs/evidence/practice-slide.png",
+      "kind": "game verification capture",
+      "bytes": 849426,
+      "sha256": "9d982c66322d4a4dea40de098526e486f59b9266e7f77630c6d50c2daac192dc",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "path": "docs/evidence/radar-top-right-desktop.png",
+      "kind": "game verification capture",
+      "bytes": 846999,
+      "sha256": "930d34f5c7db5831c9d5815c9066a6a0dc46f0887a98941fd81d35c55f88e4af",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "path": "docs/evidence/radar-top-right-phone.png",
+      "kind": "game verification capture",
+      "bytes": 166078,
+      "sha256": "91531393cfa3467eb521e2e9057efc919b04ac0c4e3cbcb2a8b3aeb3896046f1",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "path": "docs/evidence/rounded-pause-phone.png",
+      "kind": "game verification capture",
+      "bytes": 137364,
+      "sha256": "6b84f13c8a62690150ac9d3e59bdb45bbee3abafed538fc17f48651246ad2ead",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/evidence/rounded-title.png",
+      "kind": "game verification capture",
+      "bytes": 735443,
+      "sha256": "0958faf9ebd2dc8edc9aa4be3d16b900cf18a5e9ae1db3888447062594bc10c1",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/running-cycle.png",
+      "kind": "game verification capture",
+      "bytes": 189759,
+      "sha256": "d047212e9150516d3842957c9559f9a3774861dcfba6bad4be0a7e8862ddc13c",
+      "width": 1440,
+      "height": 660
+    },
+    {
+      "path": "docs/evidence/running-third-person.png",
+      "kind": "game verification capture",
+      "bytes": 466000,
+      "sha256": "960b2b41b1371d06b1a608a38e61d859fc6d948dae639457e75559194d18477f",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/shielding-keyboard.png",
+      "kind": "game verification capture",
+      "bytes": 972844,
+      "sha256": "efd42b6c3b02f5a7badcbd3f7ff6b105a95c7fa76084776e86620a0e4c49c396",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/shielding-touch.png",
+      "kind": "game verification capture",
+      "bytes": 313014,
+      "sha256": "cdf036363c6b3659411e84b5ab23507d3fd3a94f983f1150a0db0a6b127bd937",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/evidence/shooting-assist-settings.png",
+      "kind": "game verification capture",
+      "bytes": 388052,
+      "sha256": "ad11493aca08b54ebd486587eaaba8e01231fc7f89e4cbd1899b7e7ffd1cc1a9",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/shooting-assist-small-phone.png",
+      "kind": "game verification capture",
+      "bytes": 117514,
+      "sha256": "33f2a0728dbfb8faf0a574b4f53780d96f0f7f7a4e063454143fb9f30fce31cd",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "path": "docs/evidence/shot-aim.png",
+      "kind": "game verification capture",
+      "bytes": 853594,
+      "sha256": "9517940cdb7407f7abca299c084b32955c2cf4f1f1e874151f2d9e98ecd44468",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "path": "docs/evidence/shot-map-desktop.png",
+      "kind": "game verification capture",
+      "bytes": 297531,
+      "sha256": "97850a749c304de3295141b16eb708b9c740daa671757db9bc9e838c63ae4d31",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/shot-map-phone-568.png",
+      "kind": "game verification capture",
+      "bytes": 84654,
+      "sha256": "048a09df1ea7a47aff5632d62f3a42acc74f58581578d71da97c798850edcedf",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "path": "docs/evidence/shot-map-phone-844.png",
+      "kind": "game verification capture",
+      "bytes": 130467,
+      "sha256": "918de0e8f00bca38cd6a4322f641898da0acff4c4496c9c37f08515681d0729d",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/evidence/skills-desktop.png",
+      "kind": "game verification capture",
+      "bytes": 980652,
+      "sha256": "a904db3028dd8ff0aab8ef6a4d16437ce2f62e8a96bdd24bbde6264868a5df2a",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/skills-phone-568.png",
+      "kind": "game verification capture",
+      "bytes": 176363,
+      "sha256": "67007d7d790a488207a5b8216441989c3aa66880db20da7babebaad8705e25b8",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "path": "docs/evidence/skills-phone-844.png",
+      "kind": "game verification capture",
+      "bytes": 327967,
+      "sha256": "e9aa31dbefa5378edbb40cd2ecb897951a6370d341a46eb3b56c8e80f8af9dc8",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/evidence/sound-settings-phone.png",
+      "kind": "game verification capture",
+      "bytes": 156133,
+      "sha256": "c6e9788fcc2bed394f5c07b81d0c0414c8d61abe6841ed9f98af31a382375733",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/evidence/third-person-restart.png",
+      "kind": "game verification capture",
+      "bytes": 520089,
+      "sha256": "c930e572cef3a12ee6fd7d2796186f7141f67eb3a1c21dded246b2c0e2fe3ab5",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/third-person.png",
+      "kind": "game verification capture",
+      "bytes": 475601,
+      "sha256": "9b047bdc9714551271be2a2741f04d8cf447285621d9fd192a8e53f3f65b8413",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "path": "docs/evidence/throw-in-ready.png",
+      "kind": "game verification capture",
+      "bytes": 541787,
+      "sha256": "24139e5cbd41559bb9a8f6516edc402771763de4e6ea6e32c947f919f2898b4e",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/throw-in-touch.png",
+      "kind": "game verification capture",
+      "bytes": 301288,
+      "sha256": "00001ca61f9492b91b285b6378452b58fb550756c98dffd1a2388477efbb8d32",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/evidence/title-v05.png",
+      "kind": "game verification capture",
+      "bytes": 777054,
+      "sha256": "02f8785901fb0bfeec0b500f368ff2384ddcbe4f9ec2180db60b1f8dc8c3b1fc",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/touch-layout-editor.png",
+      "kind": "game verification capture",
+      "bytes": 112890,
+      "sha256": "4a2c74bb5eb9447d2f5375cff0810fd00ce25909e876230c520f269ed4ce00cf",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "path": "docs/evidence/touch-layout-small-phone.png",
+      "kind": "game verification capture",
+      "bytes": 66346,
+      "sha256": "49bbeafcdcf03e76a4a2a58699dc6558a43432041e0fde13bf15c5fd738e0530",
+      "width": 568,
+      "height": 320
+    }
+  ]
+}

@@ -31,6 +31,7 @@ export function createFootballer(index, team, goalkeeper = false) {
   const pelvis = joint(root, 0, 0.94, 0);
   part(pelvis, 'shorts', shorts);
   const torso = joint(pelvis, 0, 0.08, 0);
+  torso.scale.x=.96+(index%5)*.018;
   // A broad chest narrows into the waist; the shoulder and collar have their
   // own contours instead of a cylinder topped with a floating sphere.
   part(torso, 'jersey', jersey);
@@ -42,16 +43,13 @@ export function createFootballer(index, team, goalkeeper = false) {
   part(head, 'head', skin, 0, 0, 0, faceWidth, 1, 1);
   const hair = [0x211b18, 0x463026, 0x171717, 0x796348, 0x30211b][index % 5];
   part(head, ['crop','sweep','curls'][index % 3], hair, 0, 0, 0, faceWidth, 1, 1);
-  // Small features are omitted at broadcast distance, while the facial map
-  // and sculpted jaw remain. Nothing here affects collisions or ball contact.
-  part(head, 'round', skin, 0, -.013, .096, .012, .023, .017, true);
+  // The face is sculpted into the head; only the ears and small eye surfaces
+  // need separate detail. These are omitted at broadcast distance.
   for (const side of [-1,1]) part(head, 'round', skin, side*.095*faceWidth, -.013, -.001, .018, .032, .019, true);
   for(const side of [-1,1]){
-    part(head,'round',0xbbb4a7,side*.039,.023,.09,.014,.0045,.004,true);
-    part(head,'round',0x302920,side*.039,.023,.094,.0035,.004,.002,true);
-    part(head,'round',hair,side*.039,.043,.092,.015,.0025,.003,true).rotation.z=side*.08;
+    part(head,'round',0xb5ad9c,side*.037*faceWidth,.023,.082,.01,.003,.0015,true);
+    part(head,'round',0x342e25,side*.037*faceWidth,.023,.0835,.0027,.0027,.001,true);
   }
-  part(head,'round',0x725044,0,-.068,.083,.018,.0018,.002,true);
   if (!goalkeeper) part(torso, team === 0 ? 'shirtStripe' : 'shirtBand', trim);
   part(torso, 'round', trim, -.106, .346, .108, .016, .022, .003, true);
   const arms = [], legs = [];
@@ -59,15 +57,13 @@ export function createFootballer(index, team, goalkeeper = false) {
     const arm = joint(torso, side * 0.2, 0.365, 0);
     arm.rotation.z = side * 0.12;
     part(arm, 'sleeve', jersey);
-    part(arm, 'upperArm', skin);
+    const armSurface=part(arm,'arm',skin);
+    parts.at(-1).armIndex=arms.length;
     const elbow = joint(arm, 0, -0.285, 0);
-    part(elbow, 'round', skin, 0, 0, 0, .04, .04, .041);
-    part(elbow, 'forearm', skin);
     const handColour = goalkeeper ? 0xe6ece5 : skin;
-    const hand = part(elbow, 'hand', handColour, 0, -.252, .004, goalkeeper?1.32:1, goalkeeper?1.14:1, goalkeeper?1.4:1);
-    part(hand, 'round', handColour, -side*.034, .004, .014, .012, .028, .016, true).rotation.z = -side*.45;
+    const hand = part(elbow, side<0?'handLeft':'hand', handColour, 0, -.252, .004, goalkeeper?1.18:1, goalkeeper?1.08:1, goalkeeper?1.3:1);
     if (goalkeeper) part(elbow, 'round', shorts, 0, -.219, .005, .035, .022, .029);
-    arms.push({upper: arm, lower: elbow, hand});
+    arms.push({upper: arm, lower: elbow, hand,surface:armSurface});
     const leg = joint(pelvis, side * 0.104, -0.09, 0);
     part(leg, 'thigh', skin);
     const knee = joint(leg, 0, -0.4, 0);
@@ -76,6 +72,7 @@ export function createFootballer(index, team, goalkeeper = false) {
     part(knee, 'sockBand', trim);
     const ankle = joint(knee, 0, -SHIN, 0);
     const boot = part(ankle, 'boot', [0xd5d9c6,0x22343d,0x713d32][index%3]);
+    part(ankle,side<0?'bootPanelLeft':'bootPanel',trim,0,0,0,1,1,1,true);
     for (const z of [.045,.064,.083]) part(ankle, 'round', 0xbfc6bf, 0, .047-(z-.045)*.25, z, .03, .0025, .003, true);
     legs.push({upper: leg, lower: knee, foot: ankle, boot, anchor: null, stance: false, target: new THREE.Vector3(), footPitch: 0});
   }
@@ -167,8 +164,10 @@ export function animateFootballer(rig, player, dt, now, state) {
   rig.root.rotation.set(0, rig.yaw, 0);
   const runHeight = Math.sqrt(Math.max(0.3, 0.797 ** 2 - reach ** 2)) + 0.125;
   rig.pelvis.position.set(0, 0.928 + (runHeight - 0.928) * moving + Math.sin(rig.cycle) ** 2 * 0.012 * move, 0);
-  rig.pelvis.rotation.set(rig.forwardLean * 0.18, 0, rig.turnLean * 0.25);
-  rig.torso.rotation.set(rig.forwardLean, Math.sin(rig.cycle) * move * 0.045, rig.turnLean * 0.75);
+  const rotationCycle=Math.sin(rig.cycle)*move;
+  rig.pelvis.rotation.set(rig.forwardLean * 0.18,rotationCycle*.035, rig.turnLean * 0.25);
+  rig.torso.rotation.set(rig.forwardLean,-rotationCycle*.075, rig.turnLean * 0.75);
+  rig.torso.scale.z=1+Math.sin(now*2.5+finite(player.id))*.004*(1-moving);
   rig.head.rotation.set(-rig.forwardLean * 0.35, -rig.torso.rotation.y * 0.3, -rig.turnLean * 0.3);
   const breathing = Math.sin(now * 2.5 + finite(player.id)) * 0.018;
   const cos = Math.cos(rig.yaw), sin = Math.sin(rig.yaw);
@@ -216,14 +215,15 @@ export function animateFootballer(rig, player, dt, now, state) {
     }
     leg.stance = stance;
     if (moving < 1) localFoot(leg, sign * 0.104, 0, FOOT_Y, 1 - moving);
-    rig.arms[i].upper.rotation.set(clamp(forward / reach, -1, 1) * move * 0.63 + breathing, 0, sign * (0.11 + move * 0.035));
-    rig.arms[i].lower.rotation.set(-0.16 - move * 0.68, 0, 0);
+    rig.arms[i].upper.rotation.set(clamp(forward / reach, -1, 1) * move * 0.63 + breathing, sign*move*.08, sign * (0.11 + move * 0.035));
+    rig.arms[i].lower.rotation.set(-0.16 - move * 0.68, sign*.1, 0);
   }
   const anim = String(player.anim || '').toLowerCase();
   const actionTime = Math.max(0, finite(player.actionTime));
   const duration = Math.max(0.05, finite(player.actionDuration, /slide/.test(anim) ? 0.85 : /save|dive|catch/.test(anim) ? 0.7 : /tackle/.test(anim) ? 0.55 : 0.32));
   const progress = clamp(1 - actionTime / duration, 0, 1);
   const preparingThrow=state?.phase==='restart'&&state.restart?.type==='throwIn'&&state.restart.taker===player.id;
+  const preparingPenalty=state?.phase==='restart'&&state.restart?.type==='penalty'&&state.restart.taker===player.id;
   const actionStarted = actionTime > 0 && (rig.lastAnim !== anim || actionTime > rig.lastActionTime + 0.02);
   rig.actionBlend = damp(rig.actionBlend, actionTime > 0 ? 1 - smooth(0.66, 1, progress) : 0, dt, 35);
   const a = rig.actionBlend;
@@ -247,6 +247,14 @@ export function animateFootballer(rig, player, dt, now, state) {
       rig.arms[i].upper.rotation.set((-2.35+follow*.95)*(1-recover),0,-sign*.2*(1-recover)+sign*.11*recover);
       rig.arms[i].lower.rotation.set(-.3+recover*.14,0,0);
       localFoot(rig.legs[i],sign*.14,i===0?.08:-.08,FOOT_Y);rig.legs[i].anchor=null;
+    }
+  } else if(preparingPenalty){
+    // A balanced run-up stance reads clearly from the behind-taker camera.
+    // This remains a cosmetic pose: the ball still waits for the human input.
+    rig.torso.rotation.x+=.055;rig.torso.rotation.y-=.055;
+    for(let i=0;i<2;i++){
+      localFoot(rig.legs[i],i===0?-.115:.115,i===0?.105:-.12,FOOT_Y);rig.legs[i].anchor=null;
+      rig.arms[i].lower.rotation.x=-.3;rig.arms[i].upper.rotation.x=i===0?-.08:.06;
     }
   } else if (anim==='header' && actionTime>0) {
     const age=player.aerial?.age??progress*.64,lift=aerialLift(age);

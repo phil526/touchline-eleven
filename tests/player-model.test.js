@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createFootballer} from '../client/animation.js';
 import {createPlayerGeometries} from '../client/player-model.js';
+import * as THREE from 'three';
 
 test('both model detail levels provide finite, bounded surfaces for every articulated part',()=>{
   const counts=[];
@@ -31,4 +32,35 @@ test('both model detail levels provide finite, bounded surfaces for every articu
   }
   assert.ok(counts[1]<counts[0]*.55,'Distance detail substantially reduces geometry');
   assert.ok(counts[1]<60000,'All 22 distant models fit the mobile mesh budget');
+});
+
+test('continuous arm weights keep the shoulder fixed and wrist attached through elbow bends',()=>{
+  for(const detail of ['near','far']){
+    const g=createPlayerGeometries(detail),p=g.arm.attributes.position,w=g.arm.attributes.elbowWeight;
+    assert.equal(w.count,p.count);assert.ok(w.array.every(n=>n>=0&&n<=1));
+    for(const angle of [0,-.85,-1.6,-2.3]){
+      const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(angle,.1,0)),pivot=new THREE.Vector3(0,-.285,0);
+      for(let i=0;i<p.count;i++){
+        const v=new THREE.Vector3().fromBufferAttribute(p,i),before=v.clone();
+        const blended=new THREE.Quaternion(0,0,0,1).slerp(q,w.getX(i));v.sub(pivot).applyQuaternion(blended).add(pivot);
+        assert.ok(v.toArray().every(Number.isFinite));
+        if(before.y>-.23)assert.ok(v.distanceTo(before)<1e-7,'Upper arm stays attached to shoulder');
+        if(before.y<-.48)assert.ok(v.distanceTo(before.clone().sub(pivot).applyQuaternion(q).add(pivot))<1e-7,'Wrist follows the hand bone');
+      }
+    }
+    Object.values(g).forEach(shape=>shape.dispose());
+  }
+});
+
+test('left and right hand/boot meshes preserve winding without negative instance scales',()=>{
+  const g=createPlayerGeometries();
+  for(let index=0;index<22;index++)for(const part of createFootballer(index,index<11?0:1,index%11===0).parts){
+    assert.ok(part.node.scale.x>0&&part.node.scale.y>0&&part.node.scale.z>0,'Instanced meshes require positive scales');
+  }
+  for(const [a,b] of [['hand','handLeft'],['bootPanel','bootPanelLeft']]){
+    const original=g[a],mirrored=g[b];assert.equal(original.index.count,mirrored.index.count);
+    for(let i=0;i<original.attributes.position.count;i++)assert.ok(mirrored.attributes.position.getX(i)===-original.attributes.position.getX(i));
+    for(let i=0;i<original.index.count;i+=3){assert.equal(mirrored.index.array[i],original.index.array[i+1]);assert.equal(mirrored.index.array[i+1],original.index.array[i]);}
+  }
+  Object.values(g).forEach(shape=>shape.dispose());
 });
