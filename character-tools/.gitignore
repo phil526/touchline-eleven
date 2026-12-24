@@ -1,0 +1,5 @@
+/vendor/
+/.local/
+/output/
+.env*
+__pycache__/
