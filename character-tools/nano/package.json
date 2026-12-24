@@ -1,0 +1,9 @@
+{
+  "name": "game-visual-tools",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "playwright-core": "1.62.1",
+    "three": "0.181.2"
+  }
+}

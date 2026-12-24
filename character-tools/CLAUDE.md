@@ -1,6 +1,29 @@
-# Character toolkit handoff for Claude Code
+# Claude Code handoff for 3D game development
 
-Read README.md. Run commands from the directory containing this file. If vendor/ is absent, review and run `bash setup.sh`. Otherwise run `bash verify.sh`. These tools are independent of the game build. Keep optional Epic character data excluded, and leave AI editor access unpaired unless the user starts pairing.
+## Set up the NVIDIA skills
+
+Use the **character-tools** branch of **phil526/touchline-eleven**. If you already have this branch, enter its character-tools directory. For a new installation, use a fresh directory and run the following commands. This leaves any existing game checkout alone.
+
+```bash
+git clone --depth 1 --single-branch --branch character-tools https://github.com/phil526/touchline-eleven.git touchline-visual-tools
+cd touchline-visual-tools/character-tools
+bash setup-nano.sh
+python3 nano/install.py check
+node nano/check.cjs --render
+```
+
+The last check needs Chromium. Review [dependencies and usage](nano/README.md) if it is unavailable. Open Claude Code in the directory containing this file and start a new session after installation. Confirm the project skills appear. Report any missing tools and checks that did not run.
+
+* Use `/game-visuals` for interactive Three.js or WebGL work. Start with a separate Night Sortie thruster test or a Touchline Eleven replay camera.
+* Use `/nano-code2video` explicitly for a standalone cinematic. The upstream skill and capture assets are installed together.
+* Use `/nano-coding` only for an explicitly requested, bounded refactor.
+* Browse `vendor/code2video-nano/index.html` for all 46 example versions. Treat them as references. Keep generated outputs local.
+
+The installation is scoped to this toolkit. For a different game, open the toolkit as a working directory or consult the [interactive guide](nano/game-visuals/SKILL.md) directly. Keep tests, gameplay, input, network authority and licensing records intact. No game changes are required for setup.
+
+## Existing character tools
+
+Read README.md. Run commands from the directory containing this file. For the separate character tools, run `bash setup.sh` if vendor/mpfb2, vendor/handcraft or vendor/humanoit is missing. Run `bash verify.sh` to check an existing character installation. These tools are independent of the game build. Keep optional Epic character data excluded, and leave AI editor access unpaired unless the user starts pairing.
 
 For a football goalkeeper prototype, start with `bash blender.sh -b -P check_mpfb.py`. This checks a real MPFB game_engine skeleton against Handcraft's Catch_l, Catch_r and wrist layers. Name compatibility alone does not establish correct motion. Fit the rest axes and hand size, then inspect ball contact at catch and release. Keep the existing gameplay ball authoritative.
 

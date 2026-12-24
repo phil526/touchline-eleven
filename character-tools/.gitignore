@@ -3,3 +3,6 @@
 /output/
 .env*
 __pycache__/
+/nano/node_modules/
+/.agents/skills/
+/.claude/skills/

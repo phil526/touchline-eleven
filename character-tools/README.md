@@ -1,8 +1,11 @@
-# Game character tools
+# Game character and 3D visual tools
 
-These scripts install three pinned upstream checkouts for work in a separate art workspace. No game runtime depends on this directory. The archive contains scripts and guidance only.
+Choose either setup independently. Both can coexist in this directory. No game runtime depends on the toolkit.
 
-## Install and check
+* **3D and animation skills** — Run `bash setup-nano.sh` for Nano-Code2Video, optional Nano-Coding, Game Visuals and the example library. See the [setup and checks](nano/README.md) and [Claude handoff](CLAUDE.md).
+* **Character tools** — Run `bash setup.sh` for MPFB2, Handcraft and the Humanoit source with its local bridge. The private Epic character pack stays excluded.
+
+## Install and check the character tools
 
 Use Bash on Linux with Git, Node.js 24, npm, Python 3 and Blender 4.3.2. Set BLENDER to an absolute path if the executable is outside PATH. Extract into a writable folder, then run:
 
