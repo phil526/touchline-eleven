@@ -2,6 +2,7 @@
 
 Choose any combination of the following tools. No game runtime depends on the toolkit.
 
+* **[Unreal Engine 5 for Dons of London](animation-biomechanics/references/ue5.md)** — Included with the shared skill below. See the [Claude setup and first trial](CLAUDE.md#unreal-engine-5-for-dons-of-london) for the sequence exporter and tests.
 * **[3D Animation and Biomechanics](animation-biomechanics/SKILL.md)** — Run `python3 setup-animation.py install` and `python3 setup-animation.py check` for the shared Codex and Claude Code skill. Run `python3 animation-biomechanics/test_motion.py` to verify the checker. See the [Claude handoff](CLAUDE.md#3d-animation-and-biomechanics).
 * **NVIDIA and game visuals skills** — Run `bash setup-nano.sh` for Nano-Code2Video, optional Nano-Coding, Game Visuals and the example library. See the [setup and checks](nano/README.md) and [Claude handoff](CLAUDE.md).
 * **Character tools** — Run `bash setup.sh` for MPFB2, Handcraft and the Humanoit source with its local bridge. The private Epic character pack stays excluded.

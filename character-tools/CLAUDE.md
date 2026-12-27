@@ -1,5 +1,23 @@
 # Claude Code handoff for 3D game development
 
+## Unreal Engine 5 for Dons of London
+
+Open the [UE5 module](animation-biomechanics/references/ue5.md) with the [shared skill](animation-biomechanics/SKILL.md). The module includes a pavement and kerb trial, a [sequence exporter](animation-biomechanics/scripts/export_ue5.py) and diagnostics. No game assets or MetaHuman downloads are included.
+
+Use the [fresh checkout instructions below](#3d-animation-and-biomechanics) or update an existing clean toolkit checkout on `character-tools` with `git pull --ff-only`. From its `character-tools` subdirectory run the following commands with Python 3.10 or later. On Windows, `py -3` can replace `python3`.
+
+```bash
+python3 setup-animation.py install
+python3 setup-animation.py check
+python3 -m unittest discover -s animation-biomechanics -p "test_*.py"
+```
+
+The installer upgrades the original unmodified skill and preserves custom edits. Start a new session in the toolkit subdirectory or give your assistant the guide paths alongside your Unreal checkout. Codex uses `$animation-biomechanics`. Claude Code uses `/animation-biomechanics`. The exporter runs inside Unreal Editor and targets the UE 5.6 Python API. The automated suite uses synthetic traces and a simulated Editor API. Verify the project version and run an Editor smoke test before relying on its measurements.
+
+### Claude review prompt for Unreal
+
+> Use /animation-biomechanics and its UE5 module to review Dons of London. Locate the Unreal .uproject and confirm the engine version, player skeleton, animation graph and movement owner. If only the web version is available, report the missing Unreal checkout. Start with the walk, sprint, kerb, turn and stop route. Compare an isolated sequence with actual gameplay. Report measured and skipped checks separately, including foot contact, joint limits, upper-body timing, loop continuity and crowd frame cost. Recommend the smallest useful change. Keep this first review read-only for game assets.
+
 ## 3D Animation and Biomechanics
 
 Use the [shared skill](animation-biomechanics/SKILL.md) for 3D movement, retargeting and animation reviews. Claude Code and Codex use the same guide and checker. With read-only access, open the guide directly and use its seven steps. Report which checks you could run.
@@ -20,7 +38,7 @@ Open a fresh Claude Code session in that subdirectory. Invoke `/animation-biomec
 
 > Use /animation-biomechanics to review Touchline Eleven's sprint, change of direction and shot. Read client/animation.js and tests/animation.test.js in the game checkout. Document the movement references, gait settings and joint limits. Check support-foot contact, hip recovery, torso balance, head stability and arm timing. Compare a steady sprint loop at 30, 60 and 120 Hz separately from the cut and strike. Report measured errors, skipped checks and the smallest useful improvement. Keep the game unchanged during review.
 
-The ten self-tests use synthetic data. For real motion, export final rig samples as described in the guide. Run `python3 animation-biomechanics/scripts/check_motion.py output/sprint.json`. Exit codes are 0 for no measured violations, 1 for a limit violation and 2 for invalid input. Review SKIP lines separately. Keep captures local. No NVIDIA, Blender, editor pairing or character pack setup is required for this skill.
+The ten base checker tests use synthetic data. For real motion, export final rig samples as described in the guide. Run `python3 animation-biomechanics/scripts/check_motion.py output/sprint.json`. Exit codes are 0 for no measured violations, 1 for a limit violation and 2 for invalid input. Review SKIP lines separately. Keep captures local. No NVIDIA, Blender, editor pairing or character pack setup is required for this skill.
 
 ## Set up the NVIDIA skills
 

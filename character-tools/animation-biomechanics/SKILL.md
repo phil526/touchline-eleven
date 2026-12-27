@@ -1,11 +1,13 @@
 ---
 name: animation-biomechanics
-description: Plan, implement or review 3D character movement, procedural locomotion, IK, retargeting and animation quality tests. Use for walking, sprinting, cuts, kicks, jumps, catches, landings, hand contact and gait loops.
+description: Plan, implement or review Unreal Engine 5 (UE5) and other 3D character movement, procedural locomotion, IK, retargeting and animation quality tests. Use for walking, sprinting, cuts, kicks, jumps, catches, landings, hand contact and gait loops.
 ---
 
 # 3D Animation and Biomechanics
 
 Start with one action on one rig. Identify the authoritative movement, clock, contact events, rig axes and scale, ground plane, animation layers and target camera. For a review, report findings against these seven steps. For implementation, capture a baseline and run the checks below before expanding the change. Keep simulation, collision, input, network state and the ball under their existing owners.
+
+For Unreal Engine 5 or Dons of London, also read the [UE5 module](references/ue5.md). Identify the project and engine version first. Use the [Editor exporter](scripts/export_ue5.py) for sequence checks. Validate final gameplay poses separately.
 
 ## 1. Research the movement before keyframing
 
