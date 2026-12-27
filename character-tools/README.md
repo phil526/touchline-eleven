@@ -1,8 +1,9 @@
 # Game character and 3D visual tools
 
-Choose either setup independently. Both can coexist in this directory. No game runtime depends on the toolkit.
+Choose any combination of the following tools. No game runtime depends on the toolkit.
 
-* **3D and animation skills** — Run `bash setup-nano.sh` for Nano-Code2Video, optional Nano-Coding, Game Visuals and the example library. See the [setup and checks](nano/README.md) and [Claude handoff](CLAUDE.md).
+* **[3D Animation and Biomechanics](animation-biomechanics/SKILL.md)** — Run `python3 setup-animation.py install` and `python3 setup-animation.py check` for the shared Codex and Claude Code skill. Run `python3 animation-biomechanics/test_motion.py` to verify the checker. See the [Claude handoff](CLAUDE.md#3d-animation-and-biomechanics).
+* **NVIDIA and game visuals skills** — Run `bash setup-nano.sh` for Nano-Code2Video, optional Nano-Coding, Game Visuals and the example library. See the [setup and checks](nano/README.md) and [Claude handoff](CLAUDE.md).
 * **Character tools** — Run `bash setup.sh` for MPFB2, Handcraft and the Humanoit source with its local bridge. The private Epic character pack stays excluded.
 
 ## Install and check the character tools

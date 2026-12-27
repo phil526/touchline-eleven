@@ -1,5 +1,27 @@
 # Claude Code handoff for 3D game development
 
+## 3D Animation and Biomechanics
+
+Use the [shared skill](animation-biomechanics/SKILL.md) for 3D movement, retargeting and animation reviews. Claude Code and Codex use the same guide and checker. With read-only access, open the guide directly and use its seven steps. Report which checks you could run.
+
+For Claude Code, use a separate checkout of the public `character-tools` branch. Skip the clone if you already have the current branch and enter its `character-tools` subdirectory. Only Python 3.10+ is needed after checkout.
+
+```bash
+git clone --depth 1 --single-branch --branch character-tools https://github.com/phil526/touchline-eleven.git touchline-motion
+cd touchline-motion/character-tools
+python3 setup-animation.py install
+python3 setup-animation.py check
+python3 animation-biomechanics/test_motion.py
+```
+
+Open a fresh Claude Code session in that subdirectory. Invoke `/animation-biomechanics` in Claude Code or `$animation-biomechanics` in Codex. These skills are project-local. To work from another game checkout, point the assistant to the shared SKILL.md and its adjacent scripts directory. The installer preserves existing edits. If it reports a mismatch, compare and back up the local copies before updating.
+
+### First review prompt
+
+> Use /animation-biomechanics to review Touchline Eleven's sprint, change of direction and shot. Read client/animation.js and tests/animation.test.js in the game checkout. Document the movement references, gait settings and joint limits. Check support-foot contact, hip recovery, torso balance, head stability and arm timing. Compare a steady sprint loop at 30, 60 and 120 Hz separately from the cut and strike. Report measured errors, skipped checks and the smallest useful improvement. Keep the game unchanged during review.
+
+The ten self-tests use synthetic data. For real motion, export final rig samples as described in the guide. Run `python3 animation-biomechanics/scripts/check_motion.py output/sprint.json`. Exit codes are 0 for no measured violations, 1 for a limit violation and 2 for invalid input. Review SKIP lines separately. Keep captures local. No NVIDIA, Blender, editor pairing or character pack setup is required for this skill.
+
 ## Set up the NVIDIA skills
 
 Use the **character-tools** branch of **phil526/touchline-eleven**. If you already have this branch, enter its character-tools directory. For a new installation, use a fresh directory and run the following commands. This leaves any existing game checkout alone.
